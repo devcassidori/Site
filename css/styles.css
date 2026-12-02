@@ -156,10 +156,6 @@ main, .footer { position: relative; z-index: 2; }
 .chip-ai { top: -6%; right: 4%; } .chip-code { bottom: 8%; left: -6%; } .chip-code code { color: var(--c-aqua); }
 .chip-stat { bottom: -6%; right: 10%; display: flex; align-items: center; gap: 8px; }
 .spark { width: 8px; height: 8px; border-radius: 50%; background: var(--c-aqua); box-shadow: 0 0 10px var(--c-aqua); }
-.scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
-  font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--t-low); letter-spacing: var(--tr-xwide); text-transform: uppercase; }
-.scroll-hint span { width: 1px; height: 46px; background: linear-gradient(var(--c-cyan), transparent); animation: drip 1.8s var(--ease-out) infinite; transform-origin: top; }
-@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
 @media (max-width: 1024px) {
   .hero { padding-top: 100px; }
@@ -173,7 +169,6 @@ main, .footer { position: relative; z-index: 2; }
   .float-chip { font-size: .62rem; padding: 6px 10px; }
   .chip-ai { top: -14px; right: 6px; } .chip-code { bottom: 10px; left: -4px; } .chip-stat { bottom: -16px; right: 6px; }
   .holo-frame { transform: rotateY(-6deg) rotateX(4deg); }
-  .scroll-hint { display: none; }
 }
 
 /* ---------- Marquee ---------- */
@@ -467,7 +462,7 @@ main { position: relative; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); padding: var(--s-6) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom)); border-top: 1px solid var(--c-line); font-size: var(--fs-xs); color: var(--t-low); font-family: var(--f-mono); }
 
 @media (prefers-reduced-motion: reduce) {
-  .noise, .scroll-hint span, .dot, .sphere-core { animation: none; }
+  .noise, .dot, .sphere-core { animation: none; }
   .menu, .edu-card__abbr, .cl, .cl__ico, .cl__arrow { transition: none; }
   .win, .win__view img, .win__arrow { transition: none; }
 }
