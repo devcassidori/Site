@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lucas Cassidori — Dev Full Stack</title>
-  <meta name="description" content="Portfólio de Lucas Cassidori, engenheiro de computação e desenvolvedor full stack (C#/.NET, React, TypeScript, Python e IA)." />
+  <title>Lucas Cassidori</title>
+  <meta name="description" content="01001100 01110101 01100011 01100001 01110011 00100000 01000011 01100001 01110011 01110011 01101001 01100100 01101111 01110010 01101001" />
   <meta name="theme-color" content="#03070c" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
@@ -131,10 +131,20 @@
       </div>
     </section>
 
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos">
+      <header class="section__head">
+        <span class="section__idx" aria-hidden="true">03</span>
+        <h2 class="section__title">Projetos<br /><em>em destaque</em></h2>
+        <p class="section__sub">Passe o mouse (ou foque com o teclado) em uma janela para ver mais telas, ou use as setas.</p>
+      </header>
+      <div class="projects" id="projList"></div>
+    </section>
+
     <!-- ============ FORMAÇÃO ============ -->
     <section class="section" id="formacao">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">03</span>
+        <span class="section__idx" aria-hidden="true">04</span>
         <h2 class="section__title">Formação<br /><em>acadêmica</em></h2>
         <p class="section__sub">Graduação em Engenharia de Computação e quatro especializações: IA, software, inovação e robótica.</p>
       </header>
@@ -144,7 +154,7 @@
     <!-- ============ SKILLS ============ -->
     <section class="section" id="skills">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">04</span>
+        <span class="section__idx" aria-hidden="true">05</span>
         <h2 class="section__title">Stack &amp;<br /><em>ferramentas</em></h2>
         <p class="section__sub">Arraste a esfera para girar.</p>
       </header>
@@ -160,11 +170,14 @@
     <!-- ============ CERTIFICADOS ============ -->
     <section class="section" id="certificados">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">05</span>
+        <span class="section__idx" aria-hidden="true">06</span>
         <h2 class="section__title">Licenças &amp;<br /><em>certificados</em></h2>
         <p class="section__sub">Credenciais verificáveis: clique em "Exibir credencial" para conferir na plataforma emissora.</p>
       </header>
       <div class="certs" id="certList"></div>
+      <div class="certs__more">
+        <button class="btn btn--ghost" type="button" id="certMore" aria-controls="certList" aria-expanded="false" hidden></button>
+      </div>
     </section>
 
     <!-- ============ CONTATO ============ -->
@@ -180,7 +193,6 @@
 
   <footer class="footer">
     <span>© <span id="year"></span> Lucas Cassidori</span>
-    <span class="mono">feito com café, código e neon</span>
   </footer>
 
   <script src="data/profile.js"></script>

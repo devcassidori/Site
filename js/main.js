@@ -14,6 +14,7 @@
   const SECTIONS = [
     { id: "sobre", label: "Sobre" },
     { id: "experiencia", label: "Experiência" },
+    { id: "projetos", label: "Projetos" },
     { id: "formacao", label: "Formação" },
     { id: "skills", label: "Skills" },
     { id: "certificados", label: "Certificados" },
@@ -62,6 +63,88 @@
     )
     .join("");
 
+  // Projetos — janelas estilo Windows com galeria de prints (1º print = capa)
+  const host = (u) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  $("#projList").innerHTML = P.projects
+    .map((p, pi) => {
+      const src = (i) => `assets/projetos/${p.slug}/${String(i + 1).padStart(2, "0")}.webp`;
+      const addr = p.preview ? host(p.preview) : "repositório privado";
+      return `
+      <article class="proj" data-anim>
+        <div class="win" tabindex="0" role="group" aria-roledescription="galeria" aria-label="Telas do projeto ${esc(p.name)}" data-proj="${pi}">
+          <div class="win__bar">
+            <span class="win__icon" aria-hidden="true">${esc(p.name[0])}</span>
+            <span class="win__title">${esc(p.name)} — ${esc(p.shots[0])}</span>
+            <span class="win__caps" aria-hidden="true"><i class="win__min"></i><i class="win__max"></i><i class="win__close"></i></span>
+          </div>
+          <div class="win__addr" aria-hidden="true">
+            <span class="win__nav">‹ › ⟳</span>
+            <span class="win__url">${p.private ? "🔒 " : ""}${esc(addr)}</span>
+          </div>
+          <div class="win__view">
+            ${p.shots
+              .map((alt, i) => `<img src="${src(i)}" alt="${esc(p.name)}: ${esc(alt)}" width="1280" height="800" loading="${i ? "lazy" : "eager"}" decoding="async"${i ? ' aria-hidden="true"' : ' class="is-on"'} />`)
+              .join("")}
+            <button class="win__arrow win__arrow--prev" type="button" aria-label="Tela anterior">‹</button>
+            <button class="win__arrow win__arrow--next" type="button" aria-label="Próxima tela">›</button>
+            <div class="win__dots${p.shots.length > 8 ? " win__dots--many" : ""}">${p.shots.map((alt, i) => `<button type="button" aria-label="Ver tela ${i + 1}: ${esc(alt)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>
+          </div>
+        </div>
+        <div class="proj__info">
+          <span class="proj__kind">// ${esc(p.kind)}</span>
+          <h3 class="proj__name">${esc(p.name)}</h3>
+          <p class="proj__text">${esc(p.text)}</p>
+          ${tagsHTML(p.tags)}
+          <div class="proj__links">
+            ${p.preview ? `<a class="btn btn--primary btn--sm" href="${esc(p.preview)}" target="_blank" rel="noopener">Ver preview ↗</a>` : ""}
+            ${p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">Repositório ↗</a>` : ""}
+            ${p.private ? `<span class="proj__lock">🔒 Repositório privado · somente prints</span>` : ""}
+          </div>
+        </div>
+      </article>`;
+    })
+    .join("");
+
+  $$(".win").forEach((win) => {
+    const imgs = $$(".win__view img", win), dots = $$(".win__dots button", win), title = $(".win__title", win);
+    const p = P.projects[+win.dataset.proj];
+    let cur = 0, timer = 0;
+    const show = (n) => {
+      cur = (n + imgs.length) % imgs.length;
+      imgs.forEach((im, i) => {
+        im.classList.toggle("is-on", i === cur);
+        i === cur ? im.removeAttribute("aria-hidden") : im.setAttribute("aria-hidden", "true");
+      });
+      dots.forEach((d, i) => (i === cur ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      title.textContent = `${p.name} — ${p.shots[cur]}`;
+    };
+    // com troca rápida (0,7s), carrega todas as telas da janela assim que o usuário interage
+    const preload = () => imgs.forEach((im) => (im.loading = "eager"));
+    ["pointerenter", "focusin", "touchstart"].forEach((ev) => win.addEventListener(ev, preload, { once: true, passive: true }));
+    const play = () => { if (reduce || timer) return; show(cur + 1); timer = setInterval(() => show(cur + 1), 700); };
+    const stop = (reset) => { clearInterval(timer); timer = 0; if (reset) show(0); };
+    $(".win__arrow--prev", win).addEventListener("click", () => { stop(); show(cur - 1); });
+    $(".win__arrow--next", win).addEventListener("click", () => { stop(); show(cur + 1); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { stop(); show(i); }));
+    // hover (mouse) e foco (teclado) passam as telas sozinhos; ao sair volta para a capa
+    win.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && play());
+    win.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && stop(true));
+    win.addEventListener("focus", () => play());
+    win.addEventListener("focusout", (e) => !win.contains(e.relatedTarget) && stop(true));
+    win.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { stop(); show(cur + (e.key === "ArrowRight" ? 1 : -1)); e.preventDefault(); }
+    });
+    // swipe no touch
+    let sx = null;
+    win.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+    win.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 40) { stop(); show(cur + (dx < 0 ? 1 : -1)); }
+    });
+  });
+
   // Formação
   $("#eduList").innerHTML = P.education
     .map(
@@ -92,7 +175,6 @@
       </article>`
     )
     .join("");
-  const eduCollapsible = matchMedia("(max-width: 768px)");
   function setEdu(card, open, anim = true) {
     const body = $(".edu-card__body", card), btn = $(".edu-card__toggle", card);
     btn.setAttribute("aria-expanded", open);
@@ -102,9 +184,8 @@
     gsap.fromTo(body, { height: body.offsetHeight }, { height: open ? "auto" : 0, duration: 0.6, ease: "expo.out", onComplete: () => ScrollTrigger.refresh() });
     if (open) gsap.from($$("li", body), { opacity: 0, x: -20, duration: 0.6, stagger: 0.05, ease: "expo.out", clearProps: "transform,opacity" });
   }
-  const syncEdu = () => $$(".edu-card").forEach((c) => setEdu(c, !eduCollapsible.matches, false));
-  eduCollapsible.addEventListener("change", syncEdu);
-  syncEdu();
+  // grade curricular começa recolhida em todas as telas
+  $$(".edu-card").forEach((c) => setEdu(c, false, false));
   $$(".edu-card__toggle").forEach((b) => b.addEventListener("click", () => {
     const card = b.closest(".edu-card");
     setEdu(card, !card.classList.contains("is-open"));
@@ -116,26 +197,44 @@
     .join("");
 
   // Certificados
-  const orgMark = { Google: "G", Oracle: "O", Certiprof: "CP" };
+  const orgMark = { Google: "G", Oracle: "O", Certiprof: "CP", AWS: "AWS", Cisco: "C" };
+  const CERT_LIMIT = 3; // quantos aparecem antes do "ver mais"
   $("#certList").innerHTML = P.certificates
     .map(
-      (c) => `
-      <article class="cert" data-tilt>
+      (c, i) => `
+      <article class="cert${i >= CERT_LIMIT ? " cert--extra" : ""}" data-tilt>
         <div class="cert__shine" aria-hidden="true"></div>
         <div class="cert__top">
           <span class="cert__seal" aria-hidden="true"><span>${esc(orgMark[c.org] || c.org[0])}</span></span>
           <div class="cert__issuer"><b>${esc(c.org)}</b><span>emitido em ${esc(c.issued)}</span></div>
         </div>
         <h3 class="cert__title">${esc(c.title)}</h3>
-        <dl class="cert__meta">
-          <div><dt>validade</dt><dd>${c.expires ? "até " + esc(c.expires) : "sem expiração"}</dd></div>
-          ${c.code ? `<div><dt>credencial</dt><dd class="mono">${esc(c.code)}</dd></div>` : ""}
-        </dl>
         ${tagsHTML(c.skills)}
         ${c.url ? `<a class="cert__link" href="${esc(c.url)}" target="_blank" rel="noopener">Exibir credencial <span aria-hidden="true">↗</span></a>` : ""}
       </article>`
     )
     .join("");
+  const certMore = $("#certMore"), certList = $("#certList");
+  const certExtra = P.certificates.length - CERT_LIMIT;
+  const setCerts = (open) => {
+    certList.classList.toggle("is-open", open);
+    certMore.setAttribute("aria-expanded", open);
+    certMore.textContent = open ? "Mostrar menos ↑" : `Ver mais ${certExtra} certificados ↓`;
+    if (hasGsap) ScrollTrigger.refresh();
+  };
+  if (certExtra > 0) {
+    certMore.hidden = false;
+    setCerts(false);
+    certMore.addEventListener("click", () => {
+      const open = !certList.classList.contains("is-open");
+      const before = certMore.getBoundingClientRect().top;
+      setCerts(open);
+      if (open) return $$(".cert--extra a", certList)[0]?.focus({ preventScroll: true });
+      // ao recolher, mantém o botão no mesmo ponto da tela (sem "pular" para o rodapé)
+      const y = scrollY + certMore.getBoundingClientRect().top - before;
+      if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
+    });
+  }
 
   // Contato
   const L = P.links;
@@ -425,7 +524,7 @@
       { opacity: 1, y: 0, rotateX: 0, duration: 1.1, ease: "expo.out" });
 
     // Conteúdo genérico
-    onVisible($$("#sobre [data-anim], #skills [data-anim], #formacao [data-anim]"),
+    onVisible($$("#sobre [data-anim], #projetos [data-anim], #skills [data-anim], #formacao [data-anim]"),
       { opacity: 0, y: 50, rotateX: 18, transformPerspective: 1000 },
       { opacity: 1, y: 0, rotateX: 0, duration: 1, ease: "expo.out" });
 
