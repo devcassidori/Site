@@ -13,7 +13,7 @@ window.PROFILE = {
     instagram: "https://www.instagram.com/lucassidori/",
     whatsapp: "https://wa.me/5511986773822",
     email: "devcassidori@gmail.com",
-    cv: "https://devcassidori.github.io/MeuSite/assets/CV%20Lucas%20Cassidori.pdf",
+    cv: "assets/Curriculo-Lucas-Cassidori.pdf",
     oldSite: "https://devcassidori.github.io/MeuSite/",
   },
 
