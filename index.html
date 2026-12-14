@@ -136,6 +136,12 @@
         <h2 class="section__title">Projetos<br /><em>em destaque</em></h2>
         <p class="section__sub">Passe o mouse (ou foque com o teclado) em uma janela para ver mais telas, ou use as setas.</p>
       </header>
+      <div class="proj-sort" id="projSort" role="group" aria-label="Ordenar projetos">
+        <span class="proj-sort__label">Ordenar:</span>
+        <button class="proj-sort__btn" type="button" data-sort="new" aria-pressed="true">Mais recentes</button>
+        <button class="proj-sort__btn" type="button" data-sort="old" aria-pressed="false">Mais antigos</button>
+        <button class="proj-sort__btn" type="button" data-sort="az" aria-pressed="false">A–Z</button>
+      </div>
       <div class="projects" id="projList"></div>
       <nav class="pager" id="projPager" aria-label="Páginas de projetos" hidden></nav>
     </section>

@@ -147,7 +147,8 @@
 
   // Projetos — paginação (4 por página)
   const PROJ_PER_PAGE = 4;
-  const projCards = $$("#projList .proj"), projPager = $("#projPager");
+  let projCards = $$("#projList .proj");
+  const projPager = $("#projPager");
   const projPages = Math.ceil(projCards.length / PROJ_PER_PAGE);
   let projPage = 0;
   const setProjPage = (n, user) => {
@@ -189,6 +190,24 @@
     });
     setProjPage(0);
   }
+
+  // Projetos — ordem (mais recentes, mais antigos, A–Z)
+  const projSort = $("#projSort");
+  const byDate = (a, b) => (P.projects[+a.querySelector(".win").dataset.proj].created || "").localeCompare(P.projects[+b.querySelector(".win").dataset.proj].created || "");
+  const byName = (a, b) => P.projects[+a.querySelector(".win").dataset.proj].name.localeCompare(P.projects[+b.querySelector(".win").dataset.proj].name, "pt-BR", { sensitivity: "base" });
+  const sorters = { new: (a, b) => byDate(b, a), old: byDate, az: byName };
+  const setProjSort = (key, user) => {
+    projCards = [...projCards].sort(sorters[key]);
+    const list = $("#projList");
+    projCards.forEach((c) => list.appendChild(c));
+    $$("button", projSort).forEach((b) => b.setAttribute("aria-pressed", b.dataset.sort === key));
+    if (projPages > 1) setProjPage(0, user);
+  };
+  projSort.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-sort]");
+    if (b && b.getAttribute("aria-pressed") !== "true") setProjSort(b.dataset.sort, true);
+  });
+  setProjSort("new");
 
   // Formação
   $("#eduList").innerHTML = P.education

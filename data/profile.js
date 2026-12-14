@@ -249,10 +249,12 @@ window.PROFILE = {
     { name: "Ferramentas", icon: "✦", items: ["Postman", "Figma", "UML", "Arduino", "GIMP", "Inkscape", "Scrum", "Kanban"] },
   ],
   /* ---------------- PROJETOS ----------------
-     shots: o primeiro é a capa (hero do projeto). Arquivos em assets/projetos/<slug>/ */
+     shots: o primeiro é a capa (hero do projeto). Arquivos em assets/projetos/<slug>/
+     created: data de criação do repositório (AAAA-MM-DD), usada no filtro de ordem */
   projects: [
     {
       slug: "fluxokanban",
+      created: "2026-11-09",
       name: "FluxoKanban",
       kind: "Web app · SaaS",
       text: "Kanban colaborativo para equipes: projetos com colunas e cards, integrantes, prazos, arquivos, comentários e atualização em tempo real. Instalável como app (PWA), em português e inglês.",
@@ -266,6 +268,7 @@ window.PROFILE = {
     },
     {
       slug: "comunidadedejesus",
+      created: "2026-12-09",
       name: "Comunidade de Jesus",
       kind: "Site · Igreja",
       text: "Site da Igreja Comunidade de Jesus, no Imirim (SP): abertura em 3D com cruz de luz sobre as montanhas, lampião 3D, contagem regressiva para o próximo culto, Pix com QR Code e player do CJ Podcast.",
@@ -276,6 +279,7 @@ window.PROFILE = {
     },
     {
       slug: "mrfcrossfit",
+      created: "2026-12-07",
       name: "MRF CrossFit",
       kind: "Landing page · Coach de CrossFit",
       text: "Landing page do Coach Marcio Rancan Filho (CrossFit, HYROX e personal): hero com vídeos em loop, tema claro e escuro, mockup de iPhone em CSS puro e SEO com dados estruturados.",
@@ -286,6 +290,7 @@ window.PROFILE = {
     },
     {
       slug: "akatsukibjj",
+      created: "2026-12-04",
       name: "Akatsuki BJJ",
       kind: "Landing page · Academia de Jiu-Jitsu",
       text: "Landing page de academia de Jiu-Jitsu inspirada na Akatsuki: Sharingan 3D que segue o cursor, Amaterasu em shader WebGL, transição com corvos, cartões de faixa com inclinação 3D e formulário de recrutamento.",
@@ -296,6 +301,7 @@ window.PROFILE = {
     },
     {
       slug: "robtattoo",
+      created: "2026-12-02",
       name: "Rob Tattoo",
       kind: "Landing page · Estúdio de tatuagem",
       text: "Landing page preta e dourada para tatuador: fundo procedural de pelagem de pantera, máquina de tatuagem modelada em 3D, galeria em carrossel com filtros e agendamento direto pelo WhatsApp.",
@@ -306,6 +312,7 @@ window.PROFILE = {
     },
     {
       slug: "universo3d",
+      created: "2026-12-01",
       name: "Universo da Imaginação 3D",
       kind: "Site · Loja de impressão 3D",
       text: "Site da loja de impressão 3D com objetos interativos em Three.js: impressora que imprime conforme o scroll, peças para girar, modo brilha-no-escuro e chaveiro personalizado com prévia ao vivo.",
@@ -316,10 +323,12 @@ window.PROFILE = {
     },
     {
       slug: "duhbikepoint",
+      created: "2026-11-16",
       name: "Duh Bike Point",
       kind: "Landing page · Oficina de bicicletas",
       text: "Landing page de oficina de bikes no Limão (SP): logo em moeda 3D dentro de uma roda, speed de carbono que se monta peça por peça pelo scroll, galeria em carrossel 3D e um CMS secreto no Supabase para editar todo o conteúdo.",
       tags: ["Three.js", "GSAP", "Lenis", "Supabase", "JavaScript"],
+      preview: "https://duhbikepoint.vercel.app/",
       repo: "https://github.com/devcassidori/duhbikepoint",
       shots: ["Hero com roda 3D", "Bike 3D se montando", "Bike 3D montada", "Serviços", "Modalidades", "Galeria em carrossel"],
     },

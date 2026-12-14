@@ -454,6 +454,13 @@ main { position: relative; }
 .proj__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-2); }
 .proj__lock { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--t-mid); padding: 8px 12px; border: 1px dashed var(--c-line-strong); }
 
+.proj-sort { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-bottom: var(--s-6); }
+.proj-sort__label { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--t-mid); letter-spacing: .06em; margin-right: var(--s-2); }
+.proj-sort__btn { min-height: 40px; padding: 0 14px; cursor: pointer; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .04em;
+  color: var(--c-cyan); background: rgba(0,229,255,.06); box-shadow: inset 0 0 0 1px var(--c-line-strong); transition: background var(--d-fast), color var(--d-fast); }
+.proj-sort__btn:hover { background: rgba(0,229,255,.16); color: var(--c-ice); }
+.proj-sort__btn[aria-pressed="true"] { background: var(--c-cyan); color: #04121a; box-shadow: var(--glow-sm); }
+.proj-sort__btn:focus-visible { outline: 2px solid var(--c-cyan); outline-offset: 3px; }
 .proj[hidden], .pager[hidden] { display: none; }
 .pager { display: flex; justify-content: center; align-items: center; gap: var(--s-2); margin-top: var(--s-7); }
 .pager__btn { min-width: 44px; height: 44px; padding: 0 12px; display: grid; place-items: center; cursor: pointer;
