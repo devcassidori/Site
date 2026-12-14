@@ -68,7 +68,7 @@
   $("#projList").innerHTML = P.projects
     .map((p, pi) => {
       const src = (i) => `assets/projetos/${p.slug}/${String(i + 1).padStart(2, "0")}.webp`;
-      const addr = p.preview ? host(p.preview) : "repositório privado";
+      const addr = p.preview ? host(p.preview) : p.repo ? host(p.repo) : "repositório privado";
       return `
       <article class="proj" data-anim>
         <div class="win" tabindex="0" role="group" aria-roledescription="galeria" aria-label="Telas do projeto ${esc(p.name)}" data-proj="${pi}">
@@ -144,6 +144,51 @@
       if (Math.abs(dx) > 40) { stop(); show(cur + (dx < 0 ? 1 : -1)); }
     });
   });
+
+  // Projetos — paginação (4 por página)
+  const PROJ_PER_PAGE = 4;
+  const projCards = $$("#projList .proj"), projPager = $("#projPager");
+  const projPages = Math.ceil(projCards.length / PROJ_PER_PAGE);
+  let projPage = 0;
+  const setProjPage = (n, user) => {
+    projPage = Math.max(0, Math.min(projPages - 1, n));
+    const shown = [];
+    projCards.forEach((c, i) => {
+      const on = Math.floor(i / PROJ_PER_PAGE) === projPage;
+      c.hidden = !on;
+      if (on) shown.push(c);
+    });
+    $$("button", projPager).forEach((b) => {
+      const k = b.dataset.page;
+      if (k === "prev") b.disabled = projPage === 0;
+      else if (k === "next") b.disabled = projPage === projPages - 1;
+      else k == projPage ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+    });
+    $(".pager__status", projPager).textContent = `Página ${projPage + 1} de ${projPages}`;
+    if (hasGsap) ScrollTrigger.refresh();
+    if (!user) return;
+    const top = $("#projetos").getBoundingClientRect().top;
+    if (top < 0) {
+      const y = scrollY + top - 80;
+      if (lenis) lenis.scrollTo(y, { duration: 0.9 }); else scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    }
+    if (animate) gsap.fromTo(shown, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.08, clearProps: "transform,opacity" });
+  };
+  if (projPages > 1) {
+    projPager.hidden = false;
+    projPager.innerHTML = `
+      <button class="pager__btn" type="button" data-page="prev" aria-label="Página anterior">‹</button>
+      ${Array.from({ length: projPages }, (_, i) => `<button class="pager__btn" type="button" data-page="${i}" aria-label="Página ${i + 1}">${String(i + 1).padStart(2, "0")}</button>`).join("")}
+      <button class="pager__btn" type="button" data-page="next" aria-label="Próxima página">›</button>
+      <span class="pager__status visually-hidden" aria-live="polite"></span>`;
+    projPager.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.disabled) return;
+      const k = b.dataset.page;
+      setProjPage(k === "prev" ? projPage - 1 : k === "next" ? projPage + 1 : +k, true);
+    });
+    setProjPage(0);
+  }
 
   // Formação
   $("#eduList").innerHTML = P.education
