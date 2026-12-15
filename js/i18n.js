@@ -43,7 +43,7 @@
       prevPage: "Previous page", nextPage: "Next page", page: "Page", of: "of",
       eduOpen: "see curriculum", eduClose: "collapse",
       issued: "issued", credential: "Show credential", certLess: "Show less ↑", certMore: (n) => `Show ${n} more certificates ↓`,
-      msg: "Send me a message", cv: "Résumé", cvSub: "Download PDF (PT)",
+      msg: "Send me a message", cv: "Résumé", cvSub: "Download PDF",
       boot: [
         "> booting cassidori.os v6.0 ...",
         "> loading modules: [.net] [react] [ai] <span class=ok>OK</span>",

@@ -38,6 +38,7 @@
     headline:
       "Computer Engineer and full stack developer — C#/.NET, React, TypeScript, Python and generative AI, from requirements to cloud deployment.",
     location: "São Paulo, Brazil",
+    links: { cv: "assets/Resume-Lucas-Cassidori.pdf" },
 
     about: [
       "I'm a Computer Engineer with an MBA in Software Engineering and a postgraduate degree in AI Engineering, and I work across the whole application lifecycle: requirements, architecture, implementation, testing, CI/CD and deployment on AWS and Azure.",
