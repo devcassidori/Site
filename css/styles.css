@@ -495,8 +495,7 @@ main { position: relative; }
 .lang-switch i { font-style: normal; opacity: .4; }
 .lang-switch .is-on { color: var(--c-cyan); text-shadow: var(--glow-sm); }
 .lang-switch:focus-visible { outline: 2px solid var(--c-cyan); outline-offset: 3px; }
-.lang-switch--menu { min-height: 0; padding: 6px 10px; font-size: var(--fs-sm); }
-@media (max-width: 1024px) { .nav__right .lang-switch { display: none; } }
+@media (max-width: 480px) { .nav__right { gap: var(--s-2); } .nav__right .lang-switch { padding: 0 10px; } }
 
 /* transição glitch ao trocar de idioma */
 .is-lx-arrive .boot { display: none; }

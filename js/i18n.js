@@ -162,12 +162,12 @@
     store.set(sessionStorage, FLAG, JSON.stringify({ y: scrollY, to }));
     const o = overlay();
     const from = LANG === "en" ? "en-US" : "pt-BR", dest = to === "en" ? "en-US" : "pt-BR";
-    scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 420);
+    scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 260);
     document.documentElement.classList.add("is-lx", "is-lx-out");
     o.classList.add("is-on");
     bars(true);
-    setTimeout(() => o.classList.add("is-dark"), 430);
-    setTimeout(() => location.replace(url), 680);
+    setTimeout(() => o.classList.add("is-dark"), 260);
+    setTimeout(() => location.replace(url), 420);
   }
 
   // chegada depois da troca: começa escuro e "sintoniza" o novo idioma
@@ -185,9 +185,9 @@
     document.documentElement.classList.add("is-lx");
     bars(true);
     window.I18N.reveal = () => {
-      setTimeout(() => o.classList.remove("is-dark"), 140);
-      setTimeout(() => { bars(false); o.classList.remove("is-on"); document.documentElement.classList.remove("is-lx"); }, 760);
-      setTimeout(() => { o.remove(); fx = null; }, 1000);
+      setTimeout(() => o.classList.remove("is-dark"), 80);
+      setTimeout(() => { bars(false); o.classList.remove("is-on"); document.documentElement.classList.remove("is-lx"); }, 480);
+      setTimeout(() => { o.remove(); fx = null; }, 650);
     };
   }
 })();
