@@ -1,6 +1,8 @@
 /* Landing page — interações, efeitos 3D e animações de scroll. */
 (() => {
   const P = window.PROFILE;
+  const I18N = window.I18N || { lang: "pt", t: (k) => k };
+  const T = I18N.t, LOCALE = I18N.lang === "en" ? "en" : "pt-BR";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,15 +13,8 @@
   const tagsHTML = (arr = []) => (arr.length ? `<div class="tags">${arr.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "");
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
-  const SECTIONS = [
-    { id: "sobre", label: "Sobre" },
-    { id: "experiencia", label: "Experiência" },
-    { id: "projetos", label: "Projetos" },
-    { id: "formacao", label: "Formação" },
-    { id: "skills", label: "Skills" },
-    { id: "certificados", label: "Certificados" },
-    { id: "contato", label: "Contato" },
-  ];
+  const SECTIONS = ["sobre", "experiencia", "projetos", "formacao", "skills", "certificados", "contato"]
+    .map((id, i) => ({ id, label: T("nav")[i] }));
   const num = (i) => String(i + 1).padStart(2, "0");
 
   /* =================== RENDER =================== */
@@ -31,7 +26,7 @@
   $("#menuLinks").innerHTML = SECTIONS.map((s, i) => `<a href="#${s.id}" data-nav="${s.id}"><span>${num(i)}</span>${s.label}</a>`).join("");
 
   // Marquee
-  const mq = ["Full Stack", "C# .NET", "React", "TypeScript", "Python", "IA Generativa", "Azure", "AWS", "Clean Architecture", "Next.js"];
+  const mq = T("marquee");
   const chunk = mq.map((w) => `<span>${esc(w)}</span><i>✦</i>`).join("");
   $("#marquee").innerHTML = chunk + chunk;
 
@@ -68,10 +63,10 @@
   $("#projList").innerHTML = P.projects
     .map((p, pi) => {
       const src = (i) => `assets/projetos/${p.slug}/${String(i + 1).padStart(2, "0")}.webp`;
-      const addr = p.preview ? host(p.preview) : p.repo ? host(p.repo) : "repositório privado";
+      const addr = p.preview ? host(p.preview) : p.repo ? host(p.repo) : T("privateRepo");
       return `
       <article class="proj" data-anim>
-        <div class="win" tabindex="0" role="group" aria-roledescription="galeria" aria-label="Telas do projeto ${esc(p.name)}" data-proj="${pi}">
+        <div class="win" tabindex="0" role="group" aria-roledescription="${T("gallery")}" aria-label="${T("screensOf")} ${esc(p.name)}" data-proj="${pi}">
           <div class="win__bar">
             <span class="win__icon" aria-hidden="true">${esc(p.name[0])}</span>
             <span class="win__title">${esc(p.name)} — ${esc(p.shots[0])}</span>
@@ -85,9 +80,9 @@
             ${p.shots
               .map((alt, i) => `<img src="${src(i)}" alt="${esc(p.name)}: ${esc(alt)}" width="1280" height="800" loading="${i ? "lazy" : "eager"}" decoding="async"${i ? ' aria-hidden="true"' : ' class="is-on"'} />`)
               .join("")}
-            <button class="win__arrow win__arrow--prev" type="button" aria-label="Tela anterior">‹</button>
-            <button class="win__arrow win__arrow--next" type="button" aria-label="Próxima tela">›</button>
-            <div class="win__dots${p.shots.length > 8 ? " win__dots--many" : ""}">${p.shots.map((alt, i) => `<button type="button" aria-label="Ver tela ${i + 1}: ${esc(alt)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>
+            <button class="win__arrow win__arrow--prev" type="button" aria-label="${T("prevShot")}">‹</button>
+            <button class="win__arrow win__arrow--next" type="button" aria-label="${T("nextShot")}">›</button>
+            <div class="win__dots${p.shots.length > 8 ? " win__dots--many" : ""}">${p.shots.map((alt, i) => `<button type="button" aria-label="${T("seeShot")} ${i + 1}: ${esc(alt)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>
           </div>
         </div>
         <div class="proj__info">
@@ -96,9 +91,9 @@
           <p class="proj__text">${esc(p.text)}</p>
           ${tagsHTML(p.tags)}
           <div class="proj__links">
-            ${p.preview ? `<a class="btn btn--primary btn--sm" href="${esc(p.preview)}" target="_blank" rel="noopener">Ver preview ↗</a>` : ""}
-            ${p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">Repositório ↗</a>` : ""}
-            ${p.private ? `<span class="proj__lock">🔒 Repositório privado · somente prints</span>` : ""}
+            ${p.preview ? `<a class="btn btn--primary btn--sm" href="${esc(p.preview)}" target="_blank" rel="noopener">${T("preview")}</a>` : ""}
+            ${p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${T("repo")}</a>` : ""}
+            ${p.private ? `<span class="proj__lock">${T("privateNote")}</span>` : ""}
           </div>
         </div>
       </article>`;
@@ -165,7 +160,7 @@
       else if (k === "next") b.disabled = projPage === projPages - 1;
       else k == projPage ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
     });
-    $(".pager__status", projPager).textContent = `Página ${projPage + 1} de ${projPages}`;
+    $(".pager__status", projPager).textContent = `${T("page")} ${projPage + 1} ${T("of")} ${projPages}`;
     if (hasGsap) ScrollTrigger.refresh();
     if (!user) return;
     const top = $("#projetos").getBoundingClientRect().top;
@@ -178,9 +173,9 @@
   if (projPages > 1) {
     projPager.hidden = false;
     projPager.innerHTML = `
-      <button class="pager__btn" type="button" data-page="prev" aria-label="Página anterior">‹</button>
-      ${Array.from({ length: projPages }, (_, i) => `<button class="pager__btn" type="button" data-page="${i}" aria-label="Página ${i + 1}">${String(i + 1).padStart(2, "0")}</button>`).join("")}
-      <button class="pager__btn" type="button" data-page="next" aria-label="Próxima página">›</button>
+      <button class="pager__btn" type="button" data-page="prev" aria-label="${T("prevPage")}">‹</button>
+      ${Array.from({ length: projPages }, (_, i) => `<button class="pager__btn" type="button" data-page="${i}" aria-label="${T("page")} ${i + 1}">${String(i + 1).padStart(2, "0")}</button>`).join("")}
+      <button class="pager__btn" type="button" data-page="next" aria-label="${T("nextPage")}">›</button>
       <span class="pager__status visually-hidden" aria-live="polite"></span>`;
     projPager.addEventListener("click", (e) => {
       const b = e.target.closest("button");
@@ -194,7 +189,7 @@
   // Projetos — ordem (mais recentes, mais antigos, A–Z)
   const projSort = $("#projSort");
   const byDate = (a, b) => (P.projects[+a.querySelector(".win").dataset.proj].created || "").localeCompare(P.projects[+b.querySelector(".win").dataset.proj].created || "");
-  const byName = (a, b) => P.projects[+a.querySelector(".win").dataset.proj].name.localeCompare(P.projects[+b.querySelector(".win").dataset.proj].name, "pt-BR", { sensitivity: "base" });
+  const byName = (a, b) => P.projects[+a.querySelector(".win").dataset.proj].name.localeCompare(P.projects[+b.querySelector(".win").dataset.proj].name, LOCALE, { sensitivity: "base" });
   const sorters = { new: (a, b) => byDate(b, a), old: byDate, az: byName };
   const setProjSort = (key, user) => {
     projCards = [...projCards].sort(sorters[key]);
@@ -233,7 +228,7 @@
             ${tagsHTML(e.tags)}
           </div>
           <button class="edu-card__toggle" type="button" aria-expanded="false" aria-controls="edu-body-${i}">
-            <span>ver grade do curso</span><i aria-hidden="true">＋</i>
+            <span>${T("eduOpen")}</span><i aria-hidden="true">＋</i>
           </button>
         </div>
       </article>`
@@ -242,7 +237,7 @@
   function setEdu(card, open, anim = true) {
     const body = $(".edu-card__body", card), btn = $(".edu-card__toggle", card);
     btn.setAttribute("aria-expanded", open);
-    $("span", btn).textContent = open ? "recolher" : "ver grade do curso";
+    $("span", btn).textContent = open ? T("eduClose") : T("eduOpen");
     card.classList.toggle("is-open", open);
     if (!animate || !anim) { body.style.height = open ? "auto" : "0px"; if (hasGsap) ScrollTrigger.refresh(); return; }
     gsap.fromTo(body, { height: body.offsetHeight }, { height: open ? "auto" : 0, duration: 0.6, ease: "expo.out", onComplete: () => ScrollTrigger.refresh() });
@@ -270,11 +265,11 @@
         <div class="cert__shine" aria-hidden="true"></div>
         <div class="cert__top">
           <span class="cert__seal" aria-hidden="true"><span>${esc(orgMark[c.org] || c.org[0])}</span></span>
-          <div class="cert__issuer"><b>${esc(c.org)}</b><span>emitido em ${esc(c.issued)}</span></div>
+          <div class="cert__issuer"><b>${esc(c.org)}</b><span>${T("issued")} ${esc(c.issued)}</span></div>
         </div>
         <h3 class="cert__title">${esc(c.title)}</h3>
         ${tagsHTML(c.skills)}
-        ${c.url ? `<a class="cert__link" href="${esc(c.url)}" target="_blank" rel="noopener">Exibir credencial <span aria-hidden="true">↗</span></a>` : ""}
+        ${c.url ? `<a class="cert__link" href="${esc(c.url)}" target="_blank" rel="noopener">${T("credential")} <span aria-hidden="true">↗</span></a>` : ""}
       </article>`
     )
     .join("");
@@ -283,7 +278,7 @@
   const setCerts = (open) => {
     certList.classList.toggle("is-open", open);
     certMore.setAttribute("aria-expanded", open);
-    certMore.textContent = open ? "Mostrar menos ↑" : `Ver mais ${certExtra} certificados ↓`;
+    certMore.textContent = open ? T("certLess") : T("certMore", certExtra);
     if (hasGsap) ScrollTrigger.refresh();
   };
   if (certExtra > 0) {
@@ -306,9 +301,9 @@
     { ico: "in", t: "LinkedIn", s: "in/lucascassidori", href: L.linkedin },
     { ico: "gh", t: "GitHub", s: "devcassidori", href: L.github },
     { ico: "@", t: "E-mail", s: L.email, href: "mailto:" + L.email },
-    { ico: "wa", t: "WhatsApp", s: "Mande uma mensagem", href: L.whatsapp },
+    { ico: "wa", t: "WhatsApp", s: T("msg"), href: L.whatsapp },
     { ico: "ig", t: "Instagram", s: "@lucassidori", href: L.instagram },
-    { ico: "cv", t: "Currículo", s: "Baixar PDF", href: L.cv },
+    { ico: "cv", t: T("cv"), s: T("cvSub"), href: L.cv },
   ];
   $("#contactGrid").innerHTML = contacts
     .map(
@@ -335,17 +330,10 @@
   });
 
   /* =================== BOOT =================== */
-  const bootLines = [
-    "> inicializando cassidori.os v6.0 ...",
-    "> carregando módulos: [.net] [react] [ai] <span class=ok>OK</span>",
-    "> sincronizando linkedin + github ... <span class=ok>OK</span>",
-    "> compilando café ☕ ................ <span class=ok>OK</span>",
-    "> renderizando grid holográfico ..... <span class=ok>OK</span>",
-    "> bem-vindo.",
-  ];
+  const bootLines = T("boot");
   function boot() {
     return new Promise((resolve) => {
-      if (reduce) return resolve();
+      if (reduce || I18N.arrival) return resolve();
       const log = $("#bootLog"), bar = $("#bootBar"), pct = $("#bootPct");
       let i = 0;
       (function step() {
@@ -530,13 +518,13 @@
     ["k", "const "], ["p", "lucas"], ["", " = {\n"],
     ["", "  role: "], ["s", `"${P.role}"`], ["", ",\n"],
     ["", "  base: "], ["s", `"${P.location}"`], ["", ",\n"],
-    ["", "  degrees: ["], ["s", '"Eng. Computação"'], ["", ", "], ["s", '"MBA Eng. Software"'], ["", ", "], ["s", '"Pós Eng. de IA"'], ["", "],\n"],
+    ["", "  degrees: ["], ["s", `"${T("degrees")[0]}"`], ["", ", "], ["s", `"${T("degrees")[1]}"`], ["", ", "], ["s", `"${T("degrees")[2]}"`], ["", "],\n"],
     ["", "  back: ["], ["s", '"C#"'], ["", ", "], ["s", '".NET"'], ["", ", "], ["s", '"Python"'], ["", "],\n"],
     ["", "  front: ["], ["s", '"React"'], ["", ", "], ["s", '"Next.js"'], ["", ", "], ["s", '"TS"'], ["", "],\n"],
     ["", "  ai: ["], ["s", '"LLMs"'], ["", ", "], ["s", '"Agents"'], ["", ", "], ["s", '"MCP"'], ["", "],\n"],
     ["", "  hobbies: ["], ["s", '"jiu-jitsu 🥋"'], ["", ", "], ["s", '"games 🎮"'], ["", "],\n"],
     ["", "};\n\n"],
-    ["k", "await "], ["p", "lucas"], ["", ".build("], ["s", '"seu próximo projeto"'], ["", ");"],
+    ["k", "await "], ["p", "lucas"], ["", ".build("], ["s", `"${T("build")}"`], ["", ");"],
   ];
   let typed = false;
   function typeCode() {
@@ -674,6 +662,19 @@
   boot().then(() => {
     document.body.classList.remove("is-loading");
     lenis && lenis.start();
+    const arrival = I18N.arrival;
+    if (arrival) {
+      // voltando de uma troca de idioma: sem boot/intro, mesma posição da página
+      $("#boot").remove();
+      if (animate) globalScroll();
+      if (hasGsap) ScrollTrigger.refresh();
+      const y = +arrival.y || 0;
+      if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
+      if (hasGsap) ScrollTrigger.update();
+      document.documentElement.classList.remove("is-lx-arrive");
+      I18N.reveal && I18N.reveal();
+      return;
+    }
     if (!animate) $("#boot").remove();
     else { intro(); globalScroll(); }
     const h = location.hash && $(location.hash);

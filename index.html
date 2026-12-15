@@ -6,6 +6,8 @@
   <title>Lucas Cassidori</title>
   <meta name="description" content="01001100 01110101 01100011 01100001 01110011 00100000 01000011 01100001 01110011 01110011 01101001 01100100 01101111 01110010 01101001" />
   <meta name="theme-color" content="#03070c" />
+  <meta name="color-scheme" content="dark" />
+  <style>html { background: #03070c; }</style>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -19,6 +21,7 @@
   </script>
 </head>
 <body class="is-loading">
+  <script>try{(new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang"))==="en"&&(document.documentElement.lang="en");sessionStorage.getItem("lang-glitch")&&document.documentElement.classList.add("is-lx-arrive")}catch(e){}</script>
   <!-- ============ BOOT LOADER ============ -->
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot__inner">
@@ -36,13 +39,14 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-magnetic aria-label="Início">
+    <a href="#top" class="nav__logo" data-magnetic aria-label="Início" data-i18n-attr="aria-label:home">
       <span class="nav__logo-mark">LC</span><span class="nav__logo-sep">//</span><span class="nav__logo-txt">cassidori.dev</span>
     </a>
-    <nav class="nav__links" aria-label="Seções" id="navLinks"></nav>
+    <nav class="nav__links" aria-label="Seções" data-i18n-attr="aria-label:sections" id="navLinks"></nav>
     <div class="nav__right">
+      <button class="lang-switch" type="button" data-lang-switch data-magnetic></button>
       <a class="btn btn--ghost btn--sm nav__cta" data-link="cv" target="_blank" rel="noopener" data-magnetic>CV ↓</a>
-      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" data-i18n-attr="aria-label:openMenu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -51,11 +55,12 @@
   <!-- Menu mobile -->
   <div class="menu" id="menu" aria-hidden="true">
     <div class="menu__grid" aria-hidden="true"></div>
-    <nav class="menu__links" id="menuLinks" aria-label="Seções"></nav>
+    <nav class="menu__links" id="menuLinks" aria-label="Seções" data-i18n-attr="aria-label:sections"></nav>
     <div class="menu__foot">
       <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
       <a data-link="github" target="_blank" rel="noopener">GitHub</a>
-      <a data-link="cv" target="_blank" rel="noopener">Currículo</a>
+      <a data-link="cv" target="_blank" rel="noopener" data-i18n="cvMenu">Currículo</a>
+      <button class="lang-switch lang-switch--menu" type="button" data-lang-switch></button>
     </div>
   </div>
 
@@ -64,22 +69,22 @@
     <section class="hero" id="hero">
       <div class="hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="dot"></span> sistema online · aberto a oportunidades</p>
+          <p class="eyebrow"><span class="dot"></span> <span data-i18n="eyebrow">sistema online · aberto a oportunidades</span></p>
           <h1 class="hero__title glitch">
             <span class="hero__line" data-text="LUCAS">LUCAS</span>
             <span class="hero__line" data-text="CASSIDORI">CASSIDORI</span>
           </h1>
-          <div class="badge-holo"><span>DEV FULL STACK</span></div>
+          <div class="badge-holo"><span data-i18n="badge">DEV FULL STACK</span></div>
           <p class="hero__lead" data-headline></p>
           <div class="hero__actions">
-            <a href="#sobre" class="btn btn--primary" data-magnetic>Explorar perfil</a>
-            <a href="#contato" class="btn btn--ghost" data-magnetic>Vamos conversar</a>
+            <a href="#sobre" class="btn btn--primary" data-magnetic data-i18n="explore">Explorar perfil</a>
+            <a href="#contato" class="btn btn--ghost" data-magnetic data-i18n="talk">Vamos conversar</a>
           </div>
         </div>
 
         <div class="hero__visual" id="heroVisual">
           <div class="holo-frame" data-tilt>
-            <img src="assets/hero.webp" width="632" height="411" alt="Ilustração de Lucas Cassidori programando com café em um setup neon com hologramas de IA" fetchpriority="high" />
+            <img src="assets/hero.webp" width="632" height="411" data-i18n-attr="alt:heroAlt" alt="Ilustração de Lucas Cassidori programando com café em um setup neon com hologramas de IA" fetchpriority="high" />
             <div class="holo-frame__shine"></div>
             <span class="corner corner--tl"></span><span class="corner corner--tr"></span><span class="corner corner--bl"></span><span class="corner corner--br"></span>
           </div>
@@ -95,7 +100,7 @@
     <section class="section" id="sobre">
       <header class="section__head">
         <span class="section__idx" aria-hidden="true">01</span>
-        <h2 class="section__title">Quem está<br /><em>por trás do código</em></h2>
+        <h2 class="section__title" data-i18n="aboutTitle">Quem está<br /><em>por trás do código</em></h2>
       </header>
       <div class="about__grid">
         <div class="terminal" data-tilt>
@@ -106,11 +111,11 @@
       </div>
       <div class="about__extras">
         <div class="block">
-          <h3 class="block__title">// fora do código</h3>
+          <h3 class="block__title" data-i18n="offTitle">// fora do código</h3>
           <div class="offcode" id="offCode"></div>
         </div>
         <div class="block">
-          <h3 class="block__title">// idiomas</h3>
+          <h3 class="block__title" data-i18n="langsTitle">// idiomas</h3>
           <div class="langs" id="langs"></div>
         </div>
       </div>
@@ -120,8 +125,8 @@
     <section class="section" id="experiencia">
       <header class="section__head">
         <span class="section__idx" aria-hidden="true">02</span>
-        <h2 class="section__title">Experiência<br /><em>profissional</em></h2>
-        <p class="section__sub">Do primeiro emprego aos sistemas embarcados e à IA — role para percorrer a linha do tempo.</p>
+        <h2 class="section__title" data-i18n="expTitle">Experiência<br /><em>profissional</em></h2>
+        <p class="section__sub" data-i18n="expSub">Do primeiro emprego aos sistemas embarcados e à IA — role para percorrer a linha do tempo.</p>
       </header>
       <div class="tl" id="tlExp">
         <div class="tl__rail"><span class="tl__fill"></span><span class="tl__head"></span></div>
@@ -133,25 +138,25 @@
     <section class="section" id="projetos">
       <header class="section__head">
         <span class="section__idx" aria-hidden="true">03</span>
-        <h2 class="section__title">Projetos<br /><em>em destaque</em></h2>
-        <p class="section__sub">Passe o mouse (ou foque com o teclado) em uma janela para ver mais telas, ou use as setas.</p>
+        <h2 class="section__title" data-i18n="projTitle">Projetos<br /><em>em destaque</em></h2>
+        <p class="section__sub" data-i18n="projSub">Passe o mouse (ou foque com o teclado) em uma janela para ver mais telas, ou use as setas.</p>
       </header>
-      <div class="proj-sort" id="projSort" role="group" aria-label="Ordenar projetos">
-        <span class="proj-sort__label">Ordenar:</span>
-        <button class="proj-sort__btn" type="button" data-sort="new" aria-pressed="true">Mais recentes</button>
-        <button class="proj-sort__btn" type="button" data-sort="old" aria-pressed="false">Mais antigos</button>
+      <div class="proj-sort" id="projSort" role="group" aria-label="Ordenar projetos" data-i18n-attr="aria-label:sortProjects">
+        <span class="proj-sort__label" data-i18n="sortLabel">Ordenar:</span>
+        <button class="proj-sort__btn" type="button" data-sort="new" aria-pressed="true" data-i18n="sortNew">Mais recentes</button>
+        <button class="proj-sort__btn" type="button" data-sort="old" aria-pressed="false" data-i18n="sortOld">Mais antigos</button>
         <button class="proj-sort__btn" type="button" data-sort="az" aria-pressed="false">A–Z</button>
       </div>
       <div class="projects" id="projList"></div>
-      <nav class="pager" id="projPager" aria-label="Páginas de projetos" hidden></nav>
+      <nav class="pager" id="projPager" aria-label="Páginas de projetos" data-i18n-attr="aria-label:projPages" hidden></nav>
     </section>
 
     <!-- ============ FORMAÇÃO ============ -->
     <section class="section" id="formacao">
       <header class="section__head">
         <span class="section__idx" aria-hidden="true">04</span>
-        <h2 class="section__title">Formação<br /><em>acadêmica</em></h2>
-        <p class="section__sub">Graduação em Engenharia de Computação e quatro especializações: IA, software, inovação e robótica.</p>
+        <h2 class="section__title" data-i18n="eduTitle">Formação<br /><em>acadêmica</em></h2>
+        <p class="section__sub" data-i18n="eduSub">Graduação em Engenharia de Computação e quatro especializações: IA, software, inovação e robótica.</p>
       </header>
       <div class="edu" id="eduList"></div>
     </section>
@@ -160,8 +165,8 @@
     <section class="section" id="skills">
       <header class="section__head">
         <span class="section__idx" aria-hidden="true">05</span>
-        <h2 class="section__title">Stack &amp;<br /><em>ferramentas</em></h2>
-        <p class="section__sub">Arraste a esfera para girar.</p>
+        <h2 class="section__title" data-i18n="skillsTitle">Stack &amp;<br /><em>ferramentas</em></h2>
+        <p class="section__sub" data-i18n="skillsSub">Arraste a esfera para girar.</p>
       </header>
       <div class="stack__wrap">
         <div class="sphere-stage" id="sphereStage">
@@ -176,8 +181,8 @@
     <section class="section" id="certificados">
       <header class="section__head">
         <span class="section__idx" aria-hidden="true">06</span>
-        <h2 class="section__title">Licenças &amp;<br /><em>certificados</em></h2>
-        <p class="section__sub">Credenciais verificáveis: clique em "Exibir credencial" para conferir na plataforma emissora.</p>
+        <h2 class="section__title" data-i18n="certTitle">Licenças &amp;<br /><em>certificados</em></h2>
+        <p class="section__sub" data-i18n="certSub">Credenciais verificáveis: clique em "Exibir credencial" para conferir na plataforma emissora.</p>
       </header>
       <div class="certs" id="certList"></div>
       <div class="certs__more">
@@ -188,9 +193,9 @@
     <!-- ============ CONTATO ============ -->
     <section class="section" id="contato">
       <div class="contact__card">
-        <p class="eyebrow"><span class="dot"></span> canal aberto</p>
-        <h2 class="contact__title glitch" data-text="BORA CRIAR?">BORA CRIAR?</h2>
-        <p class="contact__lead">Aberto a oportunidades em Software Engineering, Full Stack, Backend e AI Engineering.</p>
+        <p class="eyebrow"><span class="dot"></span> <span data-i18n="channel">canal aberto</span></p>
+        <h2 class="contact__title glitch" data-i18n="contactTitle" data-text="BORA CRIAR?">BORA CRIAR?</h2>
+        <p class="contact__lead" data-i18n="contactLead">Aberto a oportunidades em Software Engineering, Full Stack, Backend e AI Engineering.</p>
         <div class="contact__grid" id="contactGrid"></div>
       </div>
     </section>
@@ -201,6 +206,8 @@
   </footer>
 
   <script src="data/profile.js"></script>
+  <script src="data/profile.en.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
