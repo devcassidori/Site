@@ -514,7 +514,7 @@
 
   // Typewriter
   const code = [
-    ["c", "// quem sou eu, em TypeScript\n"],
+    ["c", `${T("codeComment")}\n`],
     ["k", "const "], ["p", "lucas"], ["", " = {\n"],
     ["", "  role: "], ["s", `"${P.role}"`], ["", ",\n"],
     ["", "  base: "], ["s", `"${P.location}"`], ["", ",\n"],

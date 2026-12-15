@@ -32,7 +32,7 @@
         "> renderizando grid holográfico ..... <span class=ok>OK</span>",
         "> bem-vindo.",
       ],
-      degrees: ["Eng. Computação", "MBA Eng. Software", "Pós Eng. de IA"], build: "seu próximo projeto",
+      degrees: ["Eng. Computação", "MBA Eng. Software", "Pós Eng. de IA"], build: "seu próximo projeto", codeComment: "// quem sou eu, em TypeScript",
       switching: "trocando idioma", switchTo: "Mudar para inglês",
     },
     en: {
@@ -52,7 +52,7 @@
         "> rendering holographic grid ...... <span class=ok>OK</span>",
         "> welcome.",
       ],
-      degrees: ["B.Eng. Computer Eng.", "MBA Software Eng.", "Postgrad AI Eng."], build: "your next project",
+      degrees: ["B.Eng. Computer Eng.", "MBA Software Eng.", "Postgrad AI Eng."], build: "your next project", codeComment: "// who I am, in TypeScript",
       switching: "switching language", switchTo: "Switch to Portuguese",
     },
   };
