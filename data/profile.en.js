@@ -46,9 +46,9 @@
       "I believe technology is made by people for people: communication and teamwork are part of how I deliver.",
     ],
     offCode: [
+      { title: "Family", text: "I'm a Christian and go to church often; I also like going to the mall and the movies, and playing Uno, truco, dominoes..." },
       { title: "Jiu-Jitsu", text: "Not a black belt yet, but I'll get there soon." },
       { title: "Geek", text: "I enjoy movies, series and anime, and playing video games." },
-      { title: "Family", text: "I like going to church, the mall and the movies; playing Uno, truco, dominoes..." },
     ],
     languages: [
       { name: "Portuguese", level: "Native" },
