@@ -148,21 +148,24 @@
     cancelAnimationFrame(raf);
     if (on) { last = 0; raf = requestAnimationFrame(frame); }
   }
-  // links do menu: glitch + escurece, pula para a seção (jump) e clareia
+  // links do menu: escurece → pula para a seção (e termina de montá-la) → glitch enquanto clareia
   let navT = [];
   function nav(jump) {
     if (reduce || root.classList.contains("is-lx-out")) return jump();
     const o = overlay();
     navT.forEach(clearTimeout);
     o.classList.add("is-on", "is-burst");
-    fxd.classList.add("is-on");
-    root.classList.add("is-lx");
-    bars(true);
     requestAnimationFrame(() => o.classList.add("is-dark"));
+    const glitch = (on) => {
+      bars(on);
+      fxd.classList.toggle("is-on", on);
+      root.classList.toggle("is-lx", on);
+    };
     navT = [
-      setTimeout(() => { jump(); o.classList.remove("is-dark"); }, 190),
-      setTimeout(() => { bars(false); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, 330),
-      setTimeout(() => o.classList.remove("is-on", "is-burst"), 470),
+      setTimeout(() => { jump(); glitch(true); }, 190),
+      setTimeout(() => o.classList.remove("is-dark"), 290),
+      setTimeout(() => glitch(false), 470),
+      setTimeout(() => o.classList.remove("is-on", "is-burst"), 560),
     ];
   }
   window.GLX = { nav };

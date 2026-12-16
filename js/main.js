@@ -369,6 +369,31 @@
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + (el.id === "top" ? 0 : navOffset()), behavior: reduce || immediate ? "auto" : "smooth" });
   }
 
+  // depois de um salto (tela escura), conclui as animações de entrada da seção de destino,
+  // para ela já aparecer montada quando a tela clareia
+  function settleIn(sec) {
+    if (!hasGsap) return;
+    ScrollTrigger.update();
+    const vh = innerHeight;
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; };
+    // 1) o que ainda nem começou a animar: estado final direto
+    pendingVis.forEach((v, el) => {
+      if (!sec.contains(el) || !inView(el)) return;
+      pendingVis.delete(el);
+      v.io.unobserve(el);
+      gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: v.clear });
+      v.cb && v.cb(el);
+    });
+    // 2) o que já está animando: pula para o fim
+    gsap.globalTimeline.getChildren(true, true, false).forEach((t) => {
+      if (t.progress() >= 1 || t.repeat() !== 0) return;
+      const st = t.scrollTrigger || (t.parent && t.parent.scrollTrigger);
+      if (st && st.vars && st.vars.scrub) return;
+      if (t.targets().some((x) => x instanceof Element && sec.contains(x))) t.progress(1);
+    });
+  }
+
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
@@ -401,7 +426,7 @@
     e.preventDefault();
     const wasOpen = menu.classList.contains("is-open");
     if (wasOpen) setMenu(false);
-    const jump = () => (window.GLX ? window.GLX.nav(() => goTo(el, true)) : goTo(el));
+    const jump = () => (window.GLX ? window.GLX.nav(() => { goTo(el, true); settleIn(el); }) : goTo(el));
     setTimeout(jump, wasOpen ? 250 : 0);
     history.replaceState(null, "", id === "#top" ? location.pathname : id);
   });
@@ -563,22 +588,25 @@
   }
   /* =================== ANIMAÇÕES DE ENTRADA =================== */
   // IntersectionObserver: robusto quando a altura da página muda (cards expansíveis)
+  // elementos aguardando a animação de entrada (para o salto do menu poder concluí-los na hora)
+  const pendingVis = new Map();
   function onVisible(els, from, to, cb) {
     if (!els.length) return;
     if (!animate || !("IntersectionObserver" in window)) { cb && els.forEach(cb); return; }
     gsap.set(els, from);
+    const clear = [...new Set(["transform", "opacity", ...Object.keys(from)])].join(",");
     let queue = [], timer = 0;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { queue.push(e.target); io.unobserve(e.target); } });
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const batch = queue; queue = [];
+        const batch = queue.filter((el) => pendingVis.delete(el)); queue = [];
         if (!batch.length) return;
         gsap.to(batch, { ...to, stagger: 0.08, overwrite: "auto", clearProps: "transform,opacity" });
         cb && batch.forEach(cb);
       }, 40);
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
-    els.forEach((el) => io.observe(el));
+    els.forEach((el) => { pendingVis.set(el, { io, clear, cb }); io.observe(el); });
   }
   const once = (el, fn, margin = "0px 0px -10% 0px") => {
     if (!("IntersectionObserver" in window)) return fn();

@@ -506,8 +506,8 @@ main { position: relative; }
 /* fade só com opacidade (composto na GPU) */
 .lx__fade { position: absolute; inset: 0; background: var(--c-void); opacity: 0; will-change: opacity; transition: opacity .16s ease-out; }
 .lx.is-dark .lx__fade { opacity: 1; transition-duration: .17s; transition-timing-function: ease-in; }
-.lx.is-burst .lx__fade { transition-duration: .26s; }
-.lx.is-burst.is-dark .lx__fade { opacity: .92; transition-duration: .17s; }
+.lx.is-burst .lx__fade { transition: opacity .26s cubic-bezier(.33, 0, .2, 1); }
+.lx.is-burst.is-dark .lx__fade { transition: opacity .18s cubic-bezier(.5, 0, .75, 0); }
 .lx__bars { position: absolute; inset: 0; overflow: hidden; }
 /* faixas de 1px escaladas e movidas só por transform (camada própria, sem relayout) */
 .lx-diff { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; overflow: hidden; mix-blend-mode: difference; }
