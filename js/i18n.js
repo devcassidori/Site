@@ -147,26 +147,45 @@
   function bars(on) {
     cancelAnimationFrame(raf);
     if (on) { last = 0; raf = requestAnimationFrame(frame); }
+    else for (const el of bars1.concat(bars2)) el.style.transform = "scaleY(0)"; // nada fica "congelado" para a próxima vez
   }
-  // links do menu: escurece → pula para a seção (e termina de montá-la) → glitch enquanto clareia
-  let navT = [];
+  // links do menu: escurece → (com a tela escura) salta e monta a seção → glitch enquanto clareia.
+  // Encadeado pelo fim real do fade (transitionend), com tempo-limite de segurança.
+  let navId = 0;
+  const fadeEnd = (el, ms) => new Promise((res) => {
+    const done = () => { clearTimeout(t); el.removeEventListener("transitionend", done); res(); };
+    const t = setTimeout(done, ms);
+    el.addEventListener("transitionend", done);
+  });
   function nav(jump) {
     if (reduce || root.classList.contains("is-lx-out")) return jump();
-    const o = overlay();
-    navT.forEach(clearTimeout);
-    o.classList.add("is-on", "is-burst");
-    requestAnimationFrame(() => o.classList.add("is-dark"));
+    const o = overlay(), fade = o.querySelector(".lx__fade"), id = ++navId;
     const glitch = (on) => {
       bars(on);
       fxd.classList.toggle("is-on", on);
       root.classList.toggle("is-lx", on);
     };
-    navT = [
-      setTimeout(() => { jump(); glitch(true); }, 190),
-      setTimeout(() => o.classList.remove("is-dark"), 290),
-      setTimeout(() => glitch(false), 470),
-      setTimeout(() => o.classList.remove("is-on", "is-burst"), 560),
-    ];
+    glitch(false);
+    o.classList.add("is-on", "is-burst");
+    void fade.offsetWidth; // aplica o estado inicial antes de escurecer
+    o.classList.add("is-dark");
+    fadeEnd(fade, 260)
+      .then(() => {
+        if (id !== navId) return;
+        jump();
+        glitch(true);
+        return new Promise((r) => setTimeout(r, 90));
+      })
+      .then(() => {
+        if (id !== navId) return;
+        o.classList.remove("is-dark");
+        return fadeEnd(fade, 340);
+      })
+      .then(() => {
+        if (id !== navId) return;
+        glitch(false);
+        o.classList.remove("is-on", "is-burst");
+      });
   }
   window.GLX = { nav };
   // texto que embaralha até virar a mensagem final
@@ -195,7 +214,7 @@
     const o = overlay();
     const from = LANG === "en" ? "en-US" : "pt-BR", dest = to === "en" ? "en-US" : "pt-BR";
     scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 180);
-    navT.forEach(clearTimeout);
+    navId++;
     root.classList.add("is-lx", "is-lx-out");
     o.classList.remove("is-burst");
     o.classList.add("is-on");

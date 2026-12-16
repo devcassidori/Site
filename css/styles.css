@@ -98,6 +98,7 @@ main, .footer { position: relative; z-index: 2; }
 .menu { position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; justify-content: center; gap: var(--s-7);
   padding: 100px var(--gutter) max(var(--s-6), env(safe-area-inset-bottom)); background: rgba(3,7,12,.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   clip-path: circle(0% at calc(100% - 40px) 40px); visibility: hidden; transition: clip-path .7s var(--ease-out), visibility 0s .7s; overflow-y: auto; }
+.menu.is-instant, .menu.is-instant * { transition: none !important; }
 .menu.is-open { clip-path: circle(150% at calc(100% - 40px) 40px); visibility: visible; transition: clip-path .7s var(--ease-out), visibility 0s; }
 .menu__grid { position: absolute; inset: 0; pointer-events: none; opacity: .5;
   background: linear-gradient(transparent 0 49%, var(--c-line) 50%, transparent 51%) 0 0 / 100% 48px, linear-gradient(90deg, transparent 0 49%, var(--c-line) 50%, transparent 51%) 0 0 / 48px 100%;

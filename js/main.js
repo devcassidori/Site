@@ -425,9 +425,22 @@
     if (!el) return;
     e.preventDefault();
     const wasOpen = menu.classList.contains("is-open");
-    if (wasOpen) setMenu(false);
-    const jump = () => (window.GLX ? window.GLX.nav(() => { goTo(el, true); settleIn(el); }) : goTo(el));
-    setTimeout(jump, wasOpen ? 250 : 0);
+    if (window.GLX) {
+      // escurece primeiro; com a tela escura fecha o menu (sem animação), salta e revela
+      window.GLX.nav(() => {
+        if (wasOpen) {
+          menu.classList.add("is-instant");
+          setMenu(false);
+          void menu.offsetHeight;
+          requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove("is-instant")));
+        }
+        goTo(el, true);
+        settleIn(el);
+      });
+    } else {
+      if (wasOpen) setMenu(false);
+      setTimeout(() => goTo(el), wasOpen ? 250 : 0);
+    }
     history.replaceState(null, "", id === "#top" ? location.pathname : id);
   });
 
