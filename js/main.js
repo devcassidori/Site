@@ -441,10 +441,19 @@
       if (wasOpen) setMenu(false);
       setTimeout(() => goTo(el), wasOpen ? 250 : 0);
     }
-    history.replaceState(null, "", id === "#top" ? location.pathname : id);
+    setUrl(id === "#top" ? null : id.slice(1));
   });
 
+  // a URL acompanha a seção visível (#projetos...); no hero volta para o endereço padrão
+  let urlId;
+  function setUrl(id) {
+    if (id === urlId) return;
+    urlId = id;
+    const url = location.pathname + location.search + (id ? "#" + id : "");
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
+  }
   function setActive(id) {
+    setUrl(id);
     $$("[data-nav]").forEach((a) => {
       const on = a.dataset.nav === id;
       a.classList.toggle("is-active", on);
