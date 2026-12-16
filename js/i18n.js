@@ -107,41 +107,59 @@
     b.addEventListener("click", () => switchLang(LANG === "en" ? "pt" : "en"));
   });
 
-  /* ---------- transição glitch ---------- */
+  /* ---------- motor do glitch (reutilizado na troca de idioma e nos links do menu) ---------- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let fx = null;
+  const root = document.documentElement;
+  let fx = null, fxd = null, bars1 = [], bars2 = [], raf = 0, last = 0, offT = 0;
   function overlay() {
     if (fx) return fx;
     fx = document.createElement("div");
     fx.className = "lx";
     fx.setAttribute("aria-hidden", "true");
-    fx.innerHTML = `<div class="lx__bars"></div><div class="lx__noise"></div><p class="lx__msg"></p>`;
-    document.body.appendChild(fx);
+    fx.innerHTML = `<div class="lx__bars">${'<i class="lx__bar"></i>'.repeat(9)}</div><div class="lx__noise"></div><p class="lx__msg"></p>`;
+    // camada separada: mistura "difference" com a página de verdade (inverte as cores embaixo)
+    fxd = document.createElement("div");
+    fxd.className = "lx-diff";
+    fxd.setAttribute("aria-hidden", "true");
+    fxd.innerHTML = '<i class="lx__bar"></i>'.repeat(4);
+    document.body.append(fxd, fx);
+    bars1 = [...fx.querySelectorAll(".lx__bar")];
+    bars2 = [...fxd.children];
     return fx;
   }
-  // faixas horizontais que pulam de lugar a cada quadro
-  function bars(on) {
-    const host = fx.querySelector(".lx__bars");
-    clearInterval(bars.t);
-    if (!on) { host.innerHTML = ""; return; }
-    const draw = () => {
-      let h = "";
-      const n = 9 + Math.floor(Math.random() * 8);
-      for (let i = 0; i < n; i++) {
-        const big = Math.random() < 0.3;
-        const top = Math.random() * 100, hgt = big ? 4 + Math.random() * 16 : 0.4 + Math.random() * 3;
-        const x = (Math.random() - 0.5) * 40;
-        const c = big ? ["i", "h", "i", "d"][Math.floor(Math.random() * 4)] : ["c", "m", "w"][Math.floor(Math.random() * 3)];
-        h += `<i class="lx__bar lx__bar--${c}" style="top:${top}%;height:${hgt}%;transform:translateX(${x}%)"></i>`;
-      }
-      host.innerHTML = h;
-      document.documentElement.style.setProperty("--lx-x", ((Math.random() - 0.5) * 18).toFixed(1) + "px");
-      document.documentElement.style.setProperty("--lx-sk", ((Math.random() - 0.5) * 6).toFixed(1) + "deg");
-      document.documentElement.style.setProperty("--lx-cut", (Math.random() * 70).toFixed(0) + "%");
+  // a cada ~50 ms reposiciona as faixas só com transform (sem recriar elementos)
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    if (t - last < 50) return;
+    last = t;
+    const vh = innerHeight, R = Math.random;
+    const place = (el, k, h, show) => {
+      el.className = "lx__bar lx__bar--" + k;
+      el.style.transform = `translate3d(${((R() - 0.5) * 30).toFixed(1)}%,${(R() * vh) | 0}px,0) scaleY(${show ? h.toFixed(1) : 0})`;
     };
-    draw();
-    bars.t = setInterval(draw, 55);
+    for (const el of bars1) {
+      const big = R() < 0.15;
+      place(el, big ? "d" : ["c", "m", "w"][(R() * 3) | 0], big ? vh * (0.03 + R() * 0.1) : 1 + R() * vh * 0.02, R() < 0.85);
+    }
+    for (const el of bars2) { const r = R(); place(el, r < 0.5 ? "h" : r < 0.85 ? "p" : "i", vh * (0.012 + R() * 0.06), R() < 0.75); }
+    root.style.setProperty("--lx-x", ((Math.random() - 0.5) * 14).toFixed(1) + "px");
   }
+  function bars(on) {
+    cancelAnimationFrame(raf);
+    if (on) { last = 0; raf = requestAnimationFrame(frame); }
+  }
+  // rajada curta, sem bloquear cliques (links do menu)
+  function burst(ms = 260) {
+    if (reduce || root.classList.contains("is-lx-out")) return;
+    const o = overlay();
+    clearTimeout(offT);
+    o.classList.add("is-on", "is-burst");
+    fxd.classList.add("is-on");
+    root.classList.add("is-lx");
+    bars(true);
+    offT = setTimeout(() => { bars(false); o.classList.remove("is-on", "is-burst"); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, ms);
+  }
+  window.GLX = { burst };
   // texto que embaralha até virar a mensagem final
   function scramble(el, text, ms) {
     const chars = "!<>-_\\/[]{}=+*^?#01";
@@ -149,7 +167,9 @@
     (function f() {
       const p = Math.min(1, (performance.now() - t0) / ms);
       const k = Math.floor(text.length * p);
-      el.textContent = text.slice(0, k) + [...text.slice(k)].map((c) => (c === " " ? " " : chars[Math.floor(Math.random() * chars.length)])).join("");
+      let tail = "";
+      for (let i = k; i < text.length; i++) tail += text[i] === " " ? " " : chars[(Math.random() * chars.length) | 0];
+      el.textContent = text.slice(0, k) + tail;
       if (p < 1) requestAnimationFrame(f);
     })();
   }
@@ -158,16 +178,22 @@
     store.set(localStorage, KEY, to);
     const url = new URL(location.href);
     url.searchParams.delete("lang");
-    if (reduce) return location.replace(url);
+    url.hash = "";
+    // mesmo endereço (ou só a âncora diferente) não recarrega: força o reload
+    const go = () => (url.href === location.href.split("#")[0] ? location.reload() : location.replace(url));
+    if (reduce) return go();
     store.set(sessionStorage, FLAG, JSON.stringify({ y: scrollY, to }));
     const o = overlay();
     const from = LANG === "en" ? "en-US" : "pt-BR", dest = to === "en" ? "en-US" : "pt-BR";
     scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 260);
-    document.documentElement.classList.add("is-lx", "is-lx-out");
+    clearTimeout(offT);
+    root.classList.add("is-lx", "is-lx-out");
+    o.classList.remove("is-burst");
     o.classList.add("is-on");
+    fxd.classList.add("is-on");
     bars(true);
     setTimeout(() => o.classList.add("is-dark"), 260);
-    setTimeout(() => location.replace(url), 420);
+    setTimeout(go, 420);
   }
 
   // chegada depois da troca: começa escuro e "sintoniza" o novo idioma
@@ -181,13 +207,14 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     const o = overlay();
     o.classList.add("is-on", "is-dark");
+    fxd.classList.add("is-on");
     o.querySelector(".lx__msg").textContent = `> ${S.switching}: ${LANG === "en" ? "en-US" : "pt-BR"} ✓`;
-    document.documentElement.classList.add("is-lx");
+    root.classList.add("is-lx");
     bars(true);
     window.I18N.reveal = () => {
       setTimeout(() => o.classList.remove("is-dark"), 80);
-      setTimeout(() => { bars(false); o.classList.remove("is-on"); document.documentElement.classList.remove("is-lx"); }, 480);
-      setTimeout(() => { o.remove(); fx = null; }, 650);
+      setTimeout(() => { bars(false); o.classList.remove("is-on"); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, 420);
+      
     };
   }
 })();

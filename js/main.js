@@ -399,6 +399,7 @@
     const el = id === "#top" ? $("#top") : $(id);
     if (!el) return;
     e.preventDefault();
+    window.GLX && window.GLX.burst(260);
     const wasOpen = menu.classList.contains("is-open");
     if (wasOpen) setMenu(false);
     setTimeout(() => goTo(el), wasOpen ? 250 : 0);
@@ -533,16 +534,32 @@
     const out = $("#typeCode");
     const full = code.map(([c, t]) => (c ? `<span class="${c}">${esc(t)}</span>` : esc(t))).join("");
     if (reduce) return (out.innerHTML = full);
-    let seg = 0, ch = 0, html = "";
-    (function step() {
-      if (seg >= code.length) return;
-      const [c, t] = code[seg];
-      ch++;
-      const part = esc(t.slice(0, ch));
-      out.innerHTML = html + (c ? `<span class="${c}">${part}</span>` : part);
-      if (ch >= t.length) { html = out.innerHTML; seg++; ch = 0; }
-      setTimeout(step, 12 + Math.random() * 26);
-    })();
+    // reserva a altura final (o card não "cresce" linha a linha) e monta os nós de texto vazios uma vez
+    out.innerHTML = full;
+    out.style.minHeight = out.offsetHeight + "px";
+    out.textContent = "";
+    const nodes = code.map(([c, t]) => {
+      const tn = document.createTextNode("");
+      if (c) { const sp = document.createElement("span"); sp.className = c; sp.appendChild(tn); out.appendChild(sp); }
+      else out.appendChild(tn);
+      return [tn, t];
+    });
+    // digitação por tempo (~150 caracteres/s), só acrescentando texto ao nó atual
+    const CPS = 150;
+    let seg = 0, ch = 0, t0 = 0, done = 0;
+    (function step(now) {
+      if (!t0) t0 = now;
+      let budget = Math.floor(((now - t0) / 1000) * CPS) - done;
+      while (budget > 0 && seg < nodes.length) {
+        const [tn, t] = nodes[seg];
+        const take = Math.min(budget, t.length - ch);
+        tn.data += t.slice(ch, ch + take);
+        ch += take; budget -= take; done += take;
+        if (ch >= t.length) { seg++; ch = 0; }
+      }
+      if (seg < nodes.length) requestAnimationFrame(step);
+      else out.style.minHeight = "";
+    })(performance.now());
   }
   /* =================== ANIMAÇÕES DE ENTRADA =================== */
   // IntersectionObserver: robusto quando a altura da página muda (cards expansíveis)
@@ -581,7 +598,7 @@
       { opacity: 1, y: 0, rotateX: 0, duration: 1, ease: "expo.out" });
 
     // Sobre: terminal + contadores + idiomas
-    once($(".about__grid"), () => setTimeout(typeCode, 300));
+    once($(".about__grid"), () => setTimeout(typeCode, 120));
     if (animate) {
       gsap.from(".terminal", { rotateY: 30, rotateX: 8, z: -260, opacity: 0, transformPerspective: 1200, duration: 1.3, ease: "expo.out",
         scrollTrigger: { trigger: ".about__grid", start: "top 85%", once: true } });

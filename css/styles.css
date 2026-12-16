@@ -500,30 +500,33 @@ main { position: relative; }
 /* transição glitch ao trocar de idioma */
 .is-lx-arrive .boot { display: none; }
 .is-lx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: var(--c-void); }
-.lx { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: background .18s steps(3); }
-.lx.is-on { opacity: 1; pointer-events: all; }
+.lx { position: fixed; inset: 0; z-index: 10000; pointer-events: none; visibility: hidden; contain: strict; transition: background .14s steps(3); }
+.lx.is-on { visibility: visible; pointer-events: all; }
+.lx.is-burst { pointer-events: none; }
 .lx.is-dark { background: var(--c-void); }
 .lx__bars { position: absolute; inset: 0; overflow: hidden; }
-.lx__bar { position: absolute; left: -20%; right: -20%; mix-blend-mode: screen; }
-.lx__bar--c { background: rgba(0,229,255,.55); box-shadow: 0 0 12px rgba(0,229,255,.8); }
-.lx__bar--m { background: rgba(255,0,140,.45); }
-.lx__bar--w { background: rgba(217,251,255,.7); height: 2px !important; }
-.lx__bar--d { background: rgba(3,7,12,.92); mix-blend-mode: normal; }
-.lx__noise { position: absolute; inset: -50%; opacity: .16;
+/* faixas de 1px escaladas e movidas só por transform (camada própria, sem relayout) */
+.lx-diff { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; overflow: hidden; mix-blend-mode: difference; }
+.lx-diff.is-on { visibility: visible; }
+.lx__bar { position: absolute; top: 0; left: -20%; right: -20%; height: 1px; transform-origin: 0 0; transform: scaleY(0); will-change: transform; }
+.lx__bar--c { background: rgba(0,229,255,.6); }
+.lx__bar--m { background: rgba(255,0,140,.5); }
+.lx__bar--w { background: rgba(217,251,255,.75); }
+.lx__bar--i { background: #fff; }
+.lx__bar--h { background: #00e5ff; }
+.lx__bar--p { background: #ff2d95; }
+.lx__bar--d { background: rgba(3,7,12,.92); }
+.lx__noise { position: absolute; inset: -50%; opacity: .14; will-change: transform;
   background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,229,255,.05) 0 2px, transparent 2px 5px);
-  animation: lxNoise .12s steps(2) infinite; }
+  animation: lxNoise .12s steps(2) infinite paused; }
+.lx.is-on .lx__noise { animation-play-state: running; }
 .lx__msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap;
   font-family: var(--f-mono); font-size: clamp(12px, 1.6vw, 16px); letter-spacing: .08em; color: var(--c-cyan);
-  text-shadow: -2px 0 rgba(255,0,140,.8), 2px 0 rgba(0,229,255,.9), var(--glow-sm); opacity: 0; transition: opacity .12s; }
-.lx.is-on .lx__msg { opacity: 1; }
+  text-shadow: -2px 0 rgba(255,0,140,.8), 2px 0 rgba(0,229,255,.9), var(--glow-sm); opacity: 0; }
+.lx.is-on:not(.is-burst) .lx__msg { opacity: 1; }
 @keyframes lxNoise { 0% { transform: translate(0, 0); } 100% { transform: translate(-3%, 2%); } }
 
-/* a página treme enquanto a troca acontece; as faixas invertem/deslocam as cores do que está embaixo */
-.is-lx main, .is-lx .nav, .is-lx .footer { animation: lxJitter .11s steps(1) infinite; }
-.is-lx .nav { filter: drop-shadow(-3px 0 rgba(255,0,140,.7)) drop-shadow(3px 0 rgba(0,229,255,.7)); }
-.lx__bar--i { background: transparent; mix-blend-mode: normal; -webkit-backdrop-filter: invert(1) hue-rotate(160deg) saturate(3); backdrop-filter: invert(1) hue-rotate(160deg) saturate(3); }
-.lx__bar--h { background: transparent; mix-blend-mode: normal; -webkit-backdrop-filter: hue-rotate(110deg) saturate(4) brightness(1.4); backdrop-filter: hue-rotate(110deg) saturate(4) brightness(1.4); }
-@keyframes lxJitter {
-  0% { transform: translate(var(--lx-x, 0px), 0) skewX(var(--lx-sk, 0deg)); }
-  50% { transform: translate(calc(var(--lx-x, 0px) * -1), 1px) skewX(calc(var(--lx-sk, 0deg) * -1)); } }
-@media (prefers-reduced-motion: reduce) { .is-lx main, .is-lx .nav, .is-lx .footer { animation: none; filter: none; } }
+/* a página treme (só translate, sem filtros) enquanto o glitch roda */
+.is-lx main, .is-lx .nav { animation: lxJitter .1s steps(1) infinite; }
+@keyframes lxJitter { 0% { transform: translate3d(var(--lx-x, 0px), 0, 0); } 50% { transform: translate3d(calc(var(--lx-x, 0px) * -1), 1px, 0); } }
+@media (prefers-reduced-motion: reduce) { .is-lx main, .is-lx .nav { animation: none; } }
