@@ -202,6 +202,17 @@
     })();
   }
 
+  // em qual seção está o ponto de leitura (35% da altura da tela) e quanto dela já passou
+  const READ = 0.35;
+  function where() {
+    const ref = innerHeight * READ;
+    for (const sec of document.querySelectorAll("main > section[id]")) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= ref && r.bottom > ref) return { sec: sec.id, frac: (ref - r.top) / (r.height || 1) };
+    }
+    return {};
+  }
+  window.I18N.READ = READ;
   function switchLang(to) {
     store.set(localStorage, KEY, to);
     const url = new URL(location.href);
@@ -210,7 +221,7 @@
     // mesmo endereço (ou só a âncora diferente) não recarrega: força o reload
     const go = () => (url.href === location.href.split("#")[0] ? location.reload() : location.replace(url));
     if (reduce) return go();
-    store.set(sessionStorage, FLAG, JSON.stringify({ y: scrollY, to }));
+    store.set(sessionStorage, FLAG, JSON.stringify({ ...where(), y: scrollY, to }));
     const o = overlay();
     const from = LANG === "en" ? "en-US" : "pt-BR", dest = to === "en" ? "en-US" : "pt-BR";
     scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 180);

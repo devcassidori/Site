@@ -726,11 +726,26 @@
       $("#boot").remove();
       if (animate) globalScroll();
       if (hasGsap) ScrollTrigger.refresh();
-      const y = +arrival.y || 0;
-      if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
-      if (hasGsap) ScrollTrigger.update();
+      // volta para a mesma seção (e o mesmo ponto relativo dentro dela), já que a altura muda entre idiomas
+      const sec = arrival.sec && document.getElementById(arrival.sec);
+      const target = () => {
+        if (!sec) return +arrival.y || 0;
+        const r = sec.getBoundingClientRect();
+        return Math.max(0, Math.round(scrollY + r.top + (+arrival.frac || 0) * r.height - innerHeight * (I18N.READ || 0.35)));
+      };
+      const place = () => {
+        const y = target();
+        if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
+        if (hasGsap) ScrollTrigger.update();
+      };
+      place();
+      settleIn($("main"));
       document.documentElement.classList.remove("is-lx-arrive");
       I18N.reveal && I18N.reveal();
+      // fontes/imagens podem mudar a altura logo depois: corrige uma vez, se a pessoa ainda não rolou
+      const y0 = scrollY;
+      const fix = () => { if (Math.abs(scrollY - y0) < 4) { if (hasGsap) ScrollTrigger.refresh(); place(); } };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fix, 50));
       return;
     }
     if (!animate) $("#boot").remove();
