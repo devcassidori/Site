@@ -399,10 +399,10 @@
     const el = id === "#top" ? $("#top") : $(id);
     if (!el) return;
     e.preventDefault();
-    window.GLX && window.GLX.burst(260);
     const wasOpen = menu.classList.contains("is-open");
     if (wasOpen) setMenu(false);
-    setTimeout(() => goTo(el), wasOpen ? 250 : 0);
+    const jump = () => (window.GLX ? window.GLX.nav(() => goTo(el, true)) : goTo(el));
+    setTimeout(jump, wasOpen ? 250 : 0);
     history.replaceState(null, "", id === "#top" ? location.pathname : id);
   });
 
@@ -544,8 +544,8 @@
       else out.appendChild(tn);
       return [tn, t];
     });
-    // digitação por tempo (~150 caracteres/s), só acrescentando texto ao nó atual
-    const CPS = 150;
+    // digitação por tempo (~105 caracteres/s), só acrescentando texto ao nó atual
+    const CPS = 105;
     let seg = 0, ch = 0, t0 = 0, done = 0;
     (function step(now) {
       if (!t0) t0 = now;

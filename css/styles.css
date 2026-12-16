@@ -500,10 +500,14 @@ main { position: relative; }
 /* transição glitch ao trocar de idioma */
 .is-lx-arrive .boot { display: none; }
 .is-lx-arrive body::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: var(--c-void); }
-.lx { position: fixed; inset: 0; z-index: 10000; pointer-events: none; visibility: hidden; contain: strict; transition: background .14s steps(3); }
+.lx { position: fixed; inset: 0; z-index: 10000; pointer-events: none; visibility: hidden; contain: strict; }
 .lx.is-on { visibility: visible; pointer-events: all; }
 .lx.is-burst { pointer-events: none; }
-.lx.is-dark { background: var(--c-void); }
+/* fade só com opacidade (composto na GPU) */
+.lx__fade { position: absolute; inset: 0; background: var(--c-void); opacity: 0; will-change: opacity; transition: opacity .16s ease-out; }
+.lx.is-dark .lx__fade { opacity: 1; transition-duration: .17s; transition-timing-function: ease-in; }
+.lx.is-burst .lx__fade { transition-duration: .26s; }
+.lx.is-burst.is-dark .lx__fade { opacity: .92; transition-duration: .17s; }
 .lx__bars { position: absolute; inset: 0; overflow: hidden; }
 /* faixas de 1px escaladas e movidas só por transform (camada própria, sem relayout) */
 .lx-diff { position: fixed; inset: 0; z-index: 9999; pointer-events: none; visibility: hidden; overflow: hidden; mix-blend-mode: difference; }

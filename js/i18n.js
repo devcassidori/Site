@@ -110,13 +110,13 @@
   /* ---------- motor do glitch (reutilizado na troca de idioma e nos links do menu) ---------- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
-  let fx = null, fxd = null, bars1 = [], bars2 = [], raf = 0, last = 0, offT = 0;
+  let fx = null, fxd = null, bars1 = [], bars2 = [], raf = 0, last = 0;
   function overlay() {
     if (fx) return fx;
     fx = document.createElement("div");
     fx.className = "lx";
     fx.setAttribute("aria-hidden", "true");
-    fx.innerHTML = `<div class="lx__bars">${'<i class="lx__bar"></i>'.repeat(9)}</div><div class="lx__noise"></div><p class="lx__msg"></p>`;
+    fx.innerHTML = `<div class="lx__fade"></div><div class="lx__bars">${'<i class="lx__bar"></i>'.repeat(9)}</div><div class="lx__noise"></div><p class="lx__msg"></p>`;
     // camada separada: mistura "difference" com a página de verdade (inverte as cores embaixo)
     fxd = document.createElement("div");
     fxd.className = "lx-diff";
@@ -148,18 +148,24 @@
     cancelAnimationFrame(raf);
     if (on) { last = 0; raf = requestAnimationFrame(frame); }
   }
-  // rajada curta, sem bloquear cliques (links do menu)
-  function burst(ms = 260) {
-    if (reduce || root.classList.contains("is-lx-out")) return;
+  // links do menu: glitch + escurece, pula para a seção (jump) e clareia
+  let navT = [];
+  function nav(jump) {
+    if (reduce || root.classList.contains("is-lx-out")) return jump();
     const o = overlay();
-    clearTimeout(offT);
+    navT.forEach(clearTimeout);
     o.classList.add("is-on", "is-burst");
     fxd.classList.add("is-on");
     root.classList.add("is-lx");
     bars(true);
-    offT = setTimeout(() => { bars(false); o.classList.remove("is-on", "is-burst"); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, ms);
+    requestAnimationFrame(() => o.classList.add("is-dark"));
+    navT = [
+      setTimeout(() => { jump(); o.classList.remove("is-dark"); }, 190),
+      setTimeout(() => { bars(false); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, 330),
+      setTimeout(() => o.classList.remove("is-on", "is-burst"), 470),
+    ];
   }
-  window.GLX = { burst };
+  window.GLX = { nav };
   // texto que embaralha até virar a mensagem final
   function scramble(el, text, ms) {
     const chars = "!<>-_\\/[]{}=+*^?#01";
@@ -185,15 +191,15 @@
     store.set(sessionStorage, FLAG, JSON.stringify({ y: scrollY, to }));
     const o = overlay();
     const from = LANG === "en" ? "en-US" : "pt-BR", dest = to === "en" ? "en-US" : "pt-BR";
-    scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 260);
-    clearTimeout(offT);
+    scramble(o.querySelector(".lx__msg"), `> ${STR[to].switching}: ${from} → ${dest}`, 180);
+    navT.forEach(clearTimeout);
     root.classList.add("is-lx", "is-lx-out");
     o.classList.remove("is-burst");
     o.classList.add("is-on");
     fxd.classList.add("is-on");
     bars(true);
-    setTimeout(() => o.classList.add("is-dark"), 260);
-    setTimeout(go, 420);
+    setTimeout(() => o.classList.add("is-dark"), 70);
+    setTimeout(go, 270);
   }
 
   // chegada depois da troca: começa escuro e "sintoniza" o novo idioma
@@ -212,8 +218,9 @@
     root.classList.add("is-lx");
     bars(true);
     window.I18N.reveal = () => {
-      setTimeout(() => o.classList.remove("is-dark"), 80);
-      setTimeout(() => { bars(false); o.classList.remove("is-on"); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, 420);
+      requestAnimationFrame(() => o.classList.remove("is-dark"));
+      setTimeout(() => { bars(false); fxd.classList.remove("is-on"); root.classList.remove("is-lx"); }, 200);
+      setTimeout(() => o.classList.remove("is-on"), 340);
       
     };
   }
