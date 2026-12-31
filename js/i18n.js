@@ -74,7 +74,7 @@
     sortLabel: "Sort:", sortNew: "Newest", sortOld: "Oldest",
     servTitle: "What I can do for you", servSub: "From first draft to launch, you talk directly to me, the person building it.",
     procTitle: "How it works, step by step",
-    aboutTitle: "Who is Lucas Cassidori", cvDown: "Download résumé (PDF)",
+    aboutTitle: "I'm Lucas Cassidori", cvDown: "Download résumé (PDF)",
     offTitle: "Outside work", langsTitle: "Languages",
     expTitle: "Where I've worked",
     expSub: "From my first job to software engineering and artificial intelligence. Scroll to follow along.",
