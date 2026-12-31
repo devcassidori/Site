@@ -16,7 +16,7 @@
   /* ---------- textos ---------- */
   const STR = {
     pt: {
-      nav: ["Projetos", "Serviços", "Sobre", "Experiência", "Formação", "Tecnologias", "Certificados", "Perguntas", "Contato"],
+      nav: ["Sobre", "Projetos", "Serviços", "Experiência", "Formação", "Tecnologias", "Certificados", "Perguntas", "Contato"],
       marquee: ["Desenvolvimento de software", "Agentes de IA", "Sites", "Engenharia de software", "Automação", "Sistemas web", "Inteligência artificial", "C# e .NET", "React", "Python"],
       privateRepo: "repositório privado", preview: "Visitar o site ↗", repo: "Ver o código ↗", privateNote: "Repositório privado · somente prints",
       gallery: "galeria", screensOf: "Telas do projeto", prevShot: "Tela anterior", nextShot: "Próxima tela", seeShot: "Ver tela",
@@ -39,7 +39,7 @@
       switching: "trocando idioma", switchTo: "Mudar para inglês",
     },
     en: {
-      nav: ["Projects", "Services", "About", "Experience", "Education", "Technologies", "Certificates", "Questions", "Contact"],
+      nav: ["About", "Projects", "Services", "Experience", "Education", "Technologies", "Certificates", "Questions", "Contact"],
       marquee: ["Software development", "AI agents", "Websites", "Software engineering", "Automation", "Web systems", "Artificial intelligence", "C# and .NET", "React", "Python"],
       privateRepo: "private repository", preview: "Visit the site ↗", repo: "See the code ↗", privateNote: "Private repository · screenshots only",
       gallery: "gallery", screensOf: "Screens of project", prevShot: "Previous screen", nextShot: "Next screen", seeShot: "See screen",
@@ -67,7 +67,7 @@
   const HTML_EN = {
     eyebrow: "Available for freelance projects and open to jobs",
     quote: "Get a quote", seeWork: "See projects",
-    heroHi: "Welcome!", heroTitle: "Websites, systems and AI agents that make your business leaner and smarter",
+    heroHi: "Welcome!",
     heroAlt: "Illustration of Lucas Cassidori coding with coffee in a neon setup with AI holograms",
     projTitle: "See some of my projects already online",
     projSub: "Hover or swipe each window to see more screens. The arrows work too.",
@@ -88,7 +88,6 @@
     fName: "Your name", fType: "Project type", fMsg: "What do you want to solve?", sendWa: "Send on WhatsApp", sendMail: "Send by email",
     contactLead: "I'm also open to jobs in software engineering, full stack, back-end and AI engineering.",
     cvMenu: "Résumé", sortAz: "A to Z",
-    headAlt: "Holographic head representing an artificial intelligence, moving and blinking",
     ctaProjT: "Want a website like these for your business?", ctaProjP: "Tell me what you sell or do. I'll reply with a written proposal.", waProj: "Chat on WhatsApp",
     ctaProcT: "The first step is just a conversation", ctaProcP: "Still deciding? Tell me the idea anyway and we'll work out together what makes sense.", ctaIdea: "Share my idea",
     ctaJobT: "Hiring for your team?", ctaJobP: "I'm also happy to talk about jobs in software engineering, full stack, back-end and AI engineering.", ctaLinkedin: "Message me on LinkedIn",

@@ -3,8 +3,6 @@
 window.PROFILE = {
   name: "Lucas Cassidori",
   role: "Desenvolvedor Full Stack",
-  headline:
-    "Sou Lucas Cassidori, engenheiro de computação. Desenvolvo software do começo ao fim: a parte que você vê, a que funciona por trás e a inteligência artificial que tira tarefas repetidas da sua mesa.",
   location: "São Paulo, SP",
 
   links: {

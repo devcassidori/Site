@@ -35,8 +35,6 @@
 
   const EN = {
     role: "Full Stack Developer",
-    headline:
-      "I'm Lucas Cassidori, a computer engineer. I build software from start to finish: the part you see, the part working behind it, and the artificial intelligence that takes repetitive tasks off your desk.",
     location: "São Paulo, Brazil",
     links: { cv: "assets/Resume-Lucas-Cassidori.pdf" },
 

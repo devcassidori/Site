@@ -6,7 +6,7 @@
 
 **Desenvolvimento de software, sites e agentes de IA**
 
-Site pessoal em português e inglês, com cabeça holográfica em 3D, projetos no ar e pedido de orçamento pelo WhatsApp.
+Site pessoal em português e inglês, com cenário 3D, projetos no ar e pedido de orçamento pelo WhatsApp.
 
 ### 🔗 [devcassidori.github.io/Site](https://devcassidori.github.io/Site/)
 
@@ -26,7 +26,7 @@ Site pessoal em português e inglês, com cabeça holográfica em 3D, projetos n
 ## 📸 Preview
 
 <p align="center">
-  <img src="docs/screenshots/01-hero-desktop.jpg" alt="Abertura com a cabeça holográfica no desktop" width="100%" />
+  <img src="docs/screenshots/01-hero-desktop.jpg" alt="Abertura com apresentação e ilustração no desktop" width="100%" />
 </p>
 
 <table>
@@ -35,7 +35,7 @@ Site pessoal em português e inglês, com cabeça holográfica em 3D, projetos n
     <td width="50%"><img src="docs/screenshots/12-servicos-desktop.jpg" alt="Seção de serviços" /><p align="center"><sub><b>Serviços</b>: cada um leva ao pedido já preenchido</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/02-sobre-desktop.jpg" alt="Seção Sobre" /><p align="center"><sub><b>Sobre</b>: quadro holográfico e terminal</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/02-sobre-desktop.jpg" alt="Terminal, hobbies e idiomas" /><p align="center"><sub><b>Sobre</b>: terminal, hobbies e idiomas</sub></p></td>
     <td width="50%"><img src="docs/screenshots/03-experiencia-desktop.jpg" alt="Linha do tempo de experiência" /><p align="center"><sub><b>Experiência</b>: linha do tempo que acompanha a rolagem</sub></p></td>
   </tr>
   <tr>
@@ -61,7 +61,7 @@ Site pessoal em português e inglês, com cabeça holográfica em 3D, projetos n
 
 ## ✨ Destaques
 
-- **Cabeça holográfica** (Three.js) que se mexe, olha em volta e pisca sozinha. O formato fica em `js/head-data.js`, um arquivo de cerca de 33 KB, sem modelo 3D externo.
+- **Abertura** com quem é o Lucas, ilustração em quadro holográfico que inclina com o mouse e pedido de orçamento.
 - **Fundo 3D** com piso quadriculado, partículas e prédios em linhas. Desenha menos quadros depois da abertura e baixa a resolução se o aparelho não der conta.
 - **Pedido de orçamento** que monta a mensagem para WhatsApp ou e-mail. Os botões de serviço já escolhem o tipo de projeto.
 - **Botão flutuante de WhatsApp** com efeito glitch, escondido quando o formulário está na tela.
@@ -76,10 +76,9 @@ Site pessoal em português e inglês, com cabeça holográfica em 3D, projetos n
 
 | Seção | Conteúdo |
 |---|---|
-| **Abertura** | Boas-vindas, resumo, pedido de orçamento e projetos |
+| **Sobre** (abertura) | Boas-vindas, apresentação, pedido de orçamento, terminal, hobbies e idiomas |
 | **Projetos** | Sites publicados, com telas e link |
 | **Serviços** | O que é oferecido e como funciona o trabalho, passo a passo |
-| **Sobre** | Apresentação, terminal, hobbies e idiomas |
 | **Experiência** | Linha do tempo profissional |
 | **Formação** | Pós-graduações, MBAs e graduação |
 | **Tecnologias** | Esfera 3D e grupos de ferramentas |
@@ -107,7 +106,7 @@ Azul-petróleo com ciano como cor de ação. Todos os tokens ficam em [`css/toke
 
 | Biblioteca | Para quê |
 |---|---|
-| [Three.js](https://threejs.org/) `0.160` | Cabeça holográfica e fundo 3D, com shaders próprios |
+| [Three.js](https://threejs.org/) `0.160` | Fundo 3D, com shaders próprios |
 | [GSAP](https://gsap.com/) `3.12` + ScrollTrigger | Abertura, entradas em 3D, linha do tempo e profundidade na rolagem |
 | [Lenis](https://lenis.darkroom.engineering/) `1.1` | Rolagem suave |
 
@@ -125,14 +124,10 @@ Sem build e sem `npm install`: é HTML, CSS e JavaScript puros, com as bibliotec
 ├── js/
 │   ├── i18n.js            # idioma, textos fixos em inglês e transição entre seções
 │   ├── main.js            # renderização do conteúdo, animações e interações
-│   ├── scene.js           # fundo 3D
-│   ├── head.js            # cabeça holográfica
-│   └── head-data.js       # formato da cabeça (gerado, não edite à mão)
+│   └── scene.js           # fundo 3D
 ├── data/
 │   ├── profile.js         # conteúdo em português: edite aqui
 │   └── profile.en.js      # tradução para o inglês
-├── tools/
-│   └── build-head.mjs     # gera js/head-data.js
 ├── assets/                # ilustração, favicons, currículos, og.jpg e telas dos projetos
 ├── docs/screenshots/      # imagens deste README
 └── server.js              # servidor local de desenvolvimento (Node, sem dependências)
@@ -158,10 +153,10 @@ O conteúdo está em [`data/profile.js`](data/profile.js). A tradução fica em 
 
 | Chave | Onde aparece |
 |---|---|
-| `headline`, `role`, `location` | Abertura e terminal |
+| `role`, `location` | Terminal |
 | `services`, `process`, `faq` | Serviços, etapas do trabalho e perguntas |
 | `projects` | Projetos (`slug` é a pasta em `assets/projetos/`) |
-| `about`, `offCode`, `languages` | Sobre |
+| `about`, `offCode`, `languages` | Sobre (o primeiro parágrafo de `about` fica ao lado da ilustração) |
 | `experience` | Linha do tempo (`highlight` cria o destaque de projeto) |
 | `education` | Formação (`points` são os tópicos de cada curso) |
 | `skillGroups`, `sphereSkills` | Grupos de tecnologias e esfera 3D |
@@ -169,8 +164,6 @@ O conteúdo está em [`data/profile.js`](data/profile.js). A tradução fica em 
 | `links` | Contato, menu e currículo |
 
 O título da abertura fica no `index.html` (português) e em `js/i18n.js` (inglês). Cada tela de projeto tem duas versões: `01.webp` e `01-640.webp`, esta com 640 px de largura para celulares.
-
-Para mudar o rosto da cabeça holográfica, edite `tools/build-head.mjs` e rode `node tools/build-head.mjs`.
 
 ## 🌐 Publicação (GitHub Pages)
 

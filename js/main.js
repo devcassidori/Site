@@ -14,12 +14,11 @@
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   let lenis = null;
 
-  const SECTIONS = ["projetos", "servicos", "sobre", "experiencia", "formacao", "skills", "certificados", "perguntas", "contato"]
+  const SECTIONS = ["sobre", "projetos", "servicos", "experiencia", "formacao", "skills", "certificados", "perguntas", "contato"]
     .map((id, i) => ({ id, label: T("nav")[i] }));
 
   /* =================== RENDER =================== */
   $$("[data-link]").forEach((a) => (a.href = P.links[a.dataset.link]));
-  $("[data-headline]").textContent = P.headline;
   $("#year").textContent = new Date().getFullYear();
 
   const link = (s) => `<a href="#${s.id}" data-nav="${s.id}" data-magnetic>${s.label}</a>`;
@@ -49,7 +48,8 @@
   $("#processList").innerHTML = P.process.map((s) => `<li><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></li>`).join("");
 
   // Sobre
-  $("#aboutText").innerHTML = P.about.map((p) => `<p>${esc(p)}</p>`).join("");
+  $("#aboutLead").textContent = P.about[0];
+  $("#aboutText").innerHTML = P.about.slice(1).map((p) => `<p>${esc(p)}</p>`).join("");
   $("#offCode").innerHTML = P.offCode
     .map((o) => `<div class="off" data-anim><span class="off__icon" aria-hidden="true">${o.icon}</span><h4>${esc(o.title)}</h4><p>${esc(o.text)}</p></div>`)
     .join("");
@@ -343,7 +343,7 @@
   $$("[data-wa]").forEach((a) => (a.href = `${L.whatsapp}?text=${encodeURIComponent(T(a.dataset.wa === "waFaq" ? "waAsk" : "waHello"))}`));
   // Botão fixo: aparece depois da abertura e some onde o formulário já está na tela
   {
-    const seen = new Map([[$("#hero"), true], [$("#contato"), false]]);
+    const seen = new Map([[$(".opening .about__grid"), true], [$("#contato"), false]]);
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => seen.set(e.target, e.isIntersecting));
       $("#waFloat").classList.toggle("is-on", ![...seen.values()].some(Boolean));
@@ -380,11 +380,13 @@
 
   const nav = $("#nav"), bar = $("#progressBar");
   const navOffset = () => -(nav.offsetHeight + 8);
+  const atTop = (el) => el.id === "top" || el.id === SECTIONS[0].id;
   function goTo(target, immediate = false) {
-    const el = typeof target === "string" ? $(target) : target;
+    let el = typeof target === "string" ? $(target) : target;
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: el.id === "top" ? 0 : navOffset(), immediate, duration: 1.2 });
-    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + (el.id === "top" ? 0 : navOffset()), behavior: reduce || immediate ? "auto" : "smooth" });
+    if (atTop(el)) el = $("#top");
+    if (lenis) lenis.scrollTo(el, { offset: atTop(el) ? 0 : navOffset(), immediate, duration: 1.2 });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + (atTop(el) ? 0 : navOffset()), behavior: reduce || immediate ? "auto" : "smooth" });
   }
 
   // depois de um salto (tela escura), conclui as animações de entrada da seção de destino,
@@ -463,12 +465,13 @@
       goTo(el, true);
       settleIn(el);
     });
-    setUrl(id === "#top" ? null : id.slice(1));
+    setUrl(id.slice(1));
   });
 
-  // a URL acompanha a seção visível (#projetos...); no hero volta para o endereço padrão
+  // a URL acompanha a seção visível (#projetos...); na abertura volta para o endereço padrão
   let urlId;
   function setUrl(id) {
+    if (id === "top" || id === SECTIONS[0].id) id = null;
     if (id === urlId) return;
     urlId = id;
     const url = location.pathname + location.search + (id ? "#" + id : "");
@@ -488,7 +491,6 @@
       { rootMargin: "-45% 0px -50% 0px" }
     );
     SECTIONS.forEach((s) => spy.observe($("#" + s.id)));
-    new IntersectionObserver((en) => en[0].isIntersecting && setActive(null), { rootMargin: "-45% 0px -50% 0px" }).observe($("#hero"));
   }
 
   /* =================== EFEITOS =================== */
@@ -696,7 +698,6 @@
   if (animate) {
     once($("#langs"), () => gsap.from(".lang__bar i", { scaleX: 0, duration: 1.4, ease: "expo.out", stagger: 0.15 }));
     gsap.from(".terminal", { rotateY: 24, rotateX: 8, opacity: 0, transformPerspective: 1200, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".terminal", start: "top 88%", once: true } });
-    gsap.from(".about__visual", { rotateY: -28, scale: 0.9, opacity: 0, transformPerspective: 1200, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".about__visual", start: "top 88%", once: true } });
     gsap.from(".sphere-stage", { scale: 0.4, rotate: -90, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".stack__wrap", start: "top 80%", once: true } });
 
     // Processo: a linha avança e acende cada etapa
@@ -716,9 +717,7 @@
     onVisible($$(".tl__card", tl), { opacity: 0, rotateY: wide ? 32 : 12, x: wide ? 64 : 20, transformPerspective: 1200, transformOrigin: "0% 50%" }, { opacity: 1, rotateY: 0, x: 0, duration: 0.8, ease: "expo.out" });
     onVisible($$(".tl__date", tl), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" });
 
-    // Hero sai em profundidade; chips flutuam em velocidades diferentes
-    gsap.to(".hero__copy", { yPercent: -14, opacity: 0.1, ease: "none", scrollTrigger: { trigger: ".hero", start: innerWidth > 1024 ? "top top" : "center top", end: "bottom top", scrub: true } });
-    gsap.to("#head3d", { yPercent: 12, scale: 0.92, ease: "none", scrollTrigger: { trigger: ".hero", start: innerWidth > 1024 ? "top top" : "center top", end: "bottom top", scrub: true } });
+    // etiquetas da ilustração flutuam em velocidades diferentes
     $$("[data-depth]").forEach((el) => gsap.fromTo(el, { y: +el.dataset.depth }, { y: -el.dataset.depth, ease: "none", scrollTrigger: { trigger: ".about__visual", start: "top bottom", end: "bottom top", scrub: true } }));
 
     // Faixa de tecnologias: sempre andando, acelera e inclina com a rolagem
@@ -773,7 +772,7 @@
         .from(".hero__hi", { y: 24, opacity: 0, duration: 0.6, clearProps: "transform,opacity" })
         .from(".hero__text .w > span", { yPercent: 115, rotateX: -80, transformPerspective: 700, duration: 0.85, stagger: 0.03 }, 0.05)
         .from(".hero__lead, .hero__actions, .avail", { y: 28, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: "transform,opacity" }, 0.15)
-        .from("#head3d", { opacity: 0, scale: 0.86, duration: 1.1, clearProps: "opacity" }, 0.1)
+        .from(".opening .about__visual", { rotateY: -28, scale: 0.92, opacity: 0, transformPerspective: 1200, duration: 1, clearProps: "transform,opacity" }, 0.1)
         .from(".nav > *", { y: -24, opacity: 0, duration: 0.7, stagger: 0.07, clearProps: "transform,opacity" }, 0.2)
         .add(() => { title.textContent = text; title.removeAttribute("aria-label"); });
     };

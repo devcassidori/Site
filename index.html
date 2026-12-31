@@ -88,19 +88,44 @@
   </div>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero">
-      <div class="hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__title"><span class="hero__hi" data-i18n="heroHi">Bem-vindo!</span> <span class="hero__text glitch" data-i18n="heroTitle" data-text="Sites, sistemas e agentes de IA que deixam seu negócio otimizado e mais inteligente">Sites, sistemas e agentes de IA que deixam seu negócio otimizado e mais inteligente</span></h1>
-          <p class="hero__lead" data-headline>Sou Lucas Cassidori, engenheiro de computação. Desenvolvo software do começo ao fim: a parte que você vê, a que funciona por trás e a inteligência artificial que tira tarefas repetidas da sua mesa.</p>
+    <!-- ============ SOBRE (abertura) ============ -->
+    <section class="section opening" id="sobre">
+      <div class="about__grid">
+        <div class="about__visual">
+          <div class="holo-frame" data-tilt>
+            <img src="assets/hero.webp" width="632" height="411" fetchpriority="high" data-i18n-attr="alt:heroAlt" alt="Ilustração de Lucas Cassidori programando com café em um setup neon com hologramas de IA" />
+            <div class="holo-frame__scan" aria-hidden="true"></div>
+            <span class="corner corner--tl"></span><span class="corner corner--tr"></span><span class="corner corner--bl"></span><span class="corner corner--br"></span>
+          </div>
+          <div class="float-chip chip-ai" data-depth="30" aria-hidden="true"><b>AI</b> neural.link</div>
+          <div class="float-chip chip-code" data-depth="-24" aria-hidden="true"><code>await lucas.build();</code></div>
+          <div class="float-chip chip-stat" data-depth="18" aria-hidden="true"><span class="dot"></span> build: passing</div>
+        </div>
+        <div class="opening__copy">
+          <h1 class="hero__title"><span class="hero__hi" data-i18n="heroHi">Bem-vindo!</span> <span class="hero__text glitch" data-i18n="aboutTitle" data-text="Quem é Lucas Cassidori">Quem é Lucas Cassidori</span></h1>
+          <p class="hero__lead" id="aboutLead"></p>
           <div class="hero__actions">
             <a href="#contato" class="btn btn--primary" data-magnetic data-i18n="quote">Pedir orçamento</a>
             <a href="#projetos" class="btn btn--ghost" data-magnetic data-i18n="seeWork">Ver projetos</a>
           </div>
           <p class="avail"><span class="dot"></span> <span data-i18n="eyebrow">Disponível para projetos freelance e aberto a vagas</span></p>
         </div>
-        <canvas class="holo" id="head3d" role="img" data-i18n-attr="aria-label:headAlt" aria-label="Cabeça holográfica que representa uma inteligência artificial, se mexendo e piscando"></canvas>
+      </div>
+      <div class="about__text">
+        <div id="aboutText"></div>
+        <a class="btn btn--ghost" data-magnetic data-link="cv" target="_blank" rel="noopener" data-i18n="cvDown">Baixar currículo (PDF)</a>
+      </div>
+      <div class="about__extras">
+        <div class="terminal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>~/lucas/about.ts</span></div>
+          <pre class="terminal__body"><code id="typeCode"></code><span class="caret"></span></pre>
+        </div>
+        <div class="about__side">
+          <h3 class="block__title" data-i18n="offTitle">Fora do trabalho</h3>
+          <div class="offcode" id="offCode"></div>
+          <h3 class="block__title" data-i18n="langsTitle">Idiomas</h3>
+          <div class="langs" id="langs"></div>
+        </div>
       </div>
     </section>
 
@@ -139,41 +164,6 @@
         <div><h3 class="cta__title" data-i18n="ctaProcT">O primeiro passo é só uma conversa</h3><p data-i18n="ctaProcP">Ainda está decidindo? Conte a ideia mesmo assim e a gente vê junto o que faz sentido.</p></div>
         <div class="cta__btns"><a href="#contato" class="btn btn--primary" data-magnetic data-service="4" data-i18n="ctaIdea">Contar minha ideia</a></div>
       </aside>
-    </section>
-
-    <!-- ============ SOBRE ============ -->
-    <section class="section" id="sobre">
-      <header class="section__head">
-        <h2 class="section__title" data-i18n="aboutTitle">Quem é Lucas Cassidori</h2>
-      </header>
-      <div class="about__grid">
-        <div class="about__visual">
-          <div class="holo-frame" data-tilt>
-            <img src="assets/hero.webp" width="632" height="411" loading="lazy" data-i18n-attr="alt:heroAlt" alt="Ilustração de Lucas Cassidori programando com café em um setup neon com hologramas de IA" />
-            <div class="holo-frame__scan" aria-hidden="true"></div>
-            <span class="corner corner--tl"></span><span class="corner corner--tr"></span><span class="corner corner--bl"></span><span class="corner corner--br"></span>
-          </div>
-          <div class="float-chip chip-ai" data-depth="30" aria-hidden="true"><b>AI</b> neural.link</div>
-          <div class="float-chip chip-code" data-depth="-24" aria-hidden="true"><code>await lucas.build();</code></div>
-          <div class="float-chip chip-stat" data-depth="18" aria-hidden="true"><span class="dot"></span> build: passing</div>
-        </div>
-        <div class="about__text">
-          <div id="aboutText"></div>
-          <a class="btn btn--ghost" data-magnetic data-link="cv" target="_blank" rel="noopener" data-i18n="cvDown">Baixar currículo (PDF)</a>
-        </div>
-      </div>
-      <div class="about__extras">
-        <div class="terminal">
-          <div class="terminal__bar"><i></i><i></i><i></i><span>~/lucas/about.ts</span></div>
-          <pre class="terminal__body"><code id="typeCode"></code><span class="caret"></span></pre>
-        </div>
-        <div class="about__side">
-          <h3 class="block__title" data-i18n="offTitle">Fora do trabalho</h3>
-          <div class="offcode" id="offCode"></div>
-          <h3 class="block__title" data-i18n="langsTitle">Idiomas</h3>
-          <div class="langs" id="langs"></div>
-        </div>
-      </div>
     </section>
 
     <!-- ============ EXPERIÊNCIA ============ -->
@@ -291,8 +281,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script type="module" src="js/scene.js"></script>
-  <script src="js/head-data.js"></script>
-  <script type="module" src="js/head.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
