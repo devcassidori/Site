@@ -3,49 +3,70 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lucas Cassidori</title>
-  <meta name="description" content="01001100 01110101 01100011 01100001 01110011 00100000 01000011 01100001 01110011 01110011 01101001 01100100 01101111 01110010 01101001" />
-  <meta name="theme-color" content="#03070c" />
+  <title>Cassidori | Desenvolvimento de software e agentes de IA</title>
+  <meta name="description" content="Lucas Cassidori, engenheiro de software em São Paulo, cria sites, sistemas e agentes de IA (programas que atendem e fazem tarefas por você). Peça um orçamento." />
+  <link rel="canonical" href="https://devcassidori.github.io/Site/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://devcassidori.github.io/Site/" />
+  <link rel="alternate" hreflang="en" href="https://devcassidori.github.io/Site/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://devcassidori.github.io/Site/" />
+  <meta name="author" content="Lucas Cassidori" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://devcassidori.github.io/Site/#site", "url": "https://devcassidori.github.io/Site/", "name": "Cassidori", "alternateName": "Lucas Cassidori", "inLanguage": ["pt-BR", "en"], "publisher": {"@id": "https://devcassidori.github.io/Site/#lucas"}}, {"@type": "Person", "@id": "https://devcassidori.github.io/Site/#lucas", "name": "Lucas Cassidori", "familyName": "Cassidori", "url": "https://devcassidori.github.io/Site/", "image": "https://devcassidori.github.io/Site/assets/og.jpg", "jobTitle": "Engenheiro de software", "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"}, "knowsAbout": ["Desenvolvimento de software", "Engenharia de software", "Inteligência artificial", "Agentes de IA", "Automação", "Desenvolvimento web"], "sameAs": ["https://www.linkedin.com/in/lucascassidori/", "https://github.com/devcassidori", "https://www.instagram.com/lucassidori/"]}, {"@type": "Service", "name": "Sites e landing pages", "description": "Um site para apresentar seu negócio, ou uma landing page, que é uma página única feita para o visitante entrar em contato. Funciona bem no celular, já sai preparado para aparecer no Google (o tal do SEO) e tem botão direto para o seu WhatsApp.", "provider": {"@id": "https://devcassidori.github.io/Site/#lucas"}, "areaServed": "BR", "url": "https://devcassidori.github.io/Site/#servicos"}, {"@type": "Service", "name": "Sistemas web sob medida", "description": "Um programa que abre no navegador, sem instalar nada. Pode ser um painel de controle, uma área do cliente ou uma ferramenta da equipe, com senha para entrar e um banco de dados, que é onde as informações ficam guardadas. Uso React, Next.js e C#/.NET.", "provider": {"@id": "https://devcassidori.github.io/Site/#lucas"}, "areaServed": "BR", "url": "https://devcassidori.github.io/Site/#servicos"}, {"@type": "Service", "name": "Sites com 3D interativo", "description": "Seu produto ou sua logo em três dimensões, girando e reagindo quando a pessoa rola a página ou toca na tela. Abre direto no navegador, como qualquer site.", "provider": {"@id": "https://devcassidori.github.io/Site/#lucas"}, "areaServed": "BR", "url": "https://devcassidori.github.io/Site/#servicos"}, {"@type": "Service", "name": "Agentes de IA e automação", "description": "Um agente de IA é um programa que entende o que a pessoa escreve e faz a tarefa: responde dúvidas, consulta informações, preenche planilhas. Eu ligo esse agente às ferramentas que você já usa, com OpenAI (do ChatGPT), Anthropic (do Claude), LangChain e n8n.", "provider": {"@id": "https://devcassidori.github.io/Site/#lucas"}, "areaServed": "BR", "url": "https://devcassidori.github.io/Site/#servicos"}]}</script>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devcassidori.github.io/Site/" />
+  <meta property="og:title" content="Cassidori | Desenvolvimento de software e agentes de IA" />
+  <meta property="og:description" content="Sites, sistemas e agentes de inteligência artificial sob medida, explicados em português claro." />
+  <meta property="og:image" content="https://devcassidori.github.io/Site/assets/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#08141b" />
   <meta name="color-scheme" content="dark" />
-  <style>html { background: #03070c; }</style>
+  <style>html { background: #08141b; }</style>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="assets/hero.webp" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" />
 </head>
-<body class="is-loading">
+<body>
+  <script>
+    // abertura estilo terminal: só na primeira visita da sessão, nunca com movimento reduzido
+    try {
+      if (!sessionStorage.getItem("booted") && !location.hash && !document.documentElement.classList.contains("is-lx-arrive") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("is-booting");
+        setTimeout(() => document.documentElement.classList.remove("is-booting"), 4000);
+      }
+      sessionStorage.setItem("booted", "1");
+    } catch (e) {}
+  </script>
   <script>try{(new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang"))==="en"&&(document.documentElement.lang="en");sessionStorage.getItem("lang-glitch")&&document.documentElement.classList.add("is-lx-arrive")}catch(e){}</script>
-  <!-- ============ BOOT LOADER ============ -->
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot__inner">
       <pre class="boot__log" id="bootLog"></pre>
       <div class="boot__bar"><span id="bootBar"></span></div>
-      <div class="boot__pct"><span id="bootPct">0</span>%</div>
     </div>
   </div>
-
   <canvas id="bg3d" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-magnetic aria-label="Início" data-i18n-attr="aria-label:home">
-      <span class="nav__logo-mark">LC</span><span class="nav__logo-sep">//</span><span class="nav__logo-txt">cassidori.dev</span>
+    <a href="#top" class="nav__logo" aria-label="Início" data-i18n-attr="aria-label:home">
+      <span class="nav__logo-mark">LC</span><span class="nav__logo-txt">Lucas Cassidori</span>
     </a>
     <nav class="nav__links" aria-label="Seções" data-i18n-attr="aria-label:sections" id="navLinks"></nav>
     <div class="nav__right">
-      <button class="lang-switch" type="button" data-lang-switch data-magnetic></button>
-      <a class="btn btn--ghost btn--sm nav__cta" data-link="cv" target="_blank" rel="noopener" data-magnetic>CV ↓</a>
+      <button class="lang-switch" type="button" data-lang-switch></button>
+      <a class="btn btn--primary btn--sm nav__cta" data-magnetic href="#contato" data-i18n="quote">Pedir orçamento</a>
       <button class="burger" id="burger" type="button" aria-label="Abrir menu" data-i18n-attr="aria-label:openMenu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
@@ -54,12 +75,15 @@
 
   <!-- Menu mobile -->
   <div class="menu" id="menu" aria-hidden="true">
-    <div class="menu__grid" aria-hidden="true"></div>
     <nav class="menu__links" id="menuLinks" aria-label="Seções" data-i18n-attr="aria-label:sections"></nav>
     <div class="menu__foot">
-      <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
-      <a data-link="github" target="_blank" rel="noopener">GitHub</a>
-      <a data-link="cv" target="_blank" rel="noopener" data-i18n="cvMenu">Currículo</a>
+      <a class="btn btn--primary" href="#contato" data-i18n="quote">Pedir orçamento</a>
+      <a class="btn btn--ghost" data-wa="menu" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="menu__links2">
+        <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a data-link="github" target="_blank" rel="noopener">GitHub</a>
+        <a data-link="cv" target="_blank" rel="noopener" data-i18n="cvMenu">Currículo</a>
+      </div>
     </div>
   </div>
 
@@ -68,53 +92,85 @@
     <section class="hero" id="hero">
       <div class="hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="dot"></span> <span data-i18n="eyebrow">sistema online · aberto a oportunidades</span></p>
-          <h1 class="hero__title glitch">
-            <span class="hero__line" data-text="LUCAS">LUCAS</span>
-            <span class="hero__line" data-text="CASSIDORI">CASSIDORI</span>
-          </h1>
-          <div class="badge-holo"><span data-i18n="badge">DEV FULL STACK</span></div>
-          <p class="hero__lead" data-headline></p>
+          <h1 class="hero__title"><span class="hero__hi" data-i18n="heroHi">Bem-vindo!</span> <span class="hero__text glitch" data-i18n="heroTitle" data-text="Sites, sistemas e agentes de IA que deixam seu negócio otimizado e mais inteligente">Sites, sistemas e agentes de IA que deixam seu negócio otimizado e mais inteligente</span></h1>
+          <p class="hero__lead" data-headline>Sou Lucas Cassidori, engenheiro de computação. Desenvolvo software do começo ao fim: a parte que você vê, a que funciona por trás e a inteligência artificial que tira tarefas repetidas da sua mesa.</p>
           <div class="hero__actions">
-            <a href="#sobre" class="btn btn--primary" data-magnetic data-i18n="explore">Explorar perfil</a>
-            <a href="#contato" class="btn btn--ghost" data-magnetic data-i18n="talk">Vamos conversar</a>
+            <a href="#contato" class="btn btn--primary" data-magnetic data-i18n="quote">Pedir orçamento</a>
+            <a href="#projetos" class="btn btn--ghost" data-magnetic data-i18n="seeWork">Ver projetos</a>
           </div>
+          <p class="avail"><span class="dot"></span> <span data-i18n="eyebrow">Disponível para projetos freelance e aberto a vagas</span></p>
         </div>
-
-        <div class="hero__visual" id="heroVisual">
-          <div class="holo-frame" data-tilt>
-            <img src="assets/hero.webp" width="632" height="411" data-i18n-attr="alt:heroAlt" alt="Ilustração de Lucas Cassidori programando com café em um setup neon com hologramas de IA" fetchpriority="high" />
-            <div class="holo-frame__shine"></div>
-            <span class="corner corner--tl"></span><span class="corner corner--tr"></span><span class="corner corner--bl"></span><span class="corner corner--br"></span>
-          </div>
-          <div class="float-chip chip-ai" data-depth="60"><b>AI</b> neural.link</div>
-          <div class="float-chip chip-code" data-depth="-40"><code>await lucas.build();</code></div>
-          <div class="float-chip chip-stat" data-depth="30"><span class="spark"></span> build: passing</div>
-        </div>
-      </div>    </section>
+        <canvas class="holo" id="head3d" role="img" data-i18n-attr="aria-label:headAlt" aria-label="Cabeça holográfica que representa uma inteligência artificial, se mexendo e piscando"></canvas>
+      </div>
+    </section>
 
     <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="projTitle">Veja alguns dos meus projetos que já estão no ar</h2>
+        <p class="section__sub" data-i18n="projSub">Passe o mouse ou deslize o dedo em cada janela para ver mais telas. As setas também funcionam.</p>
+      </header>
+      <div class="proj-sort" id="projSort" role="group" aria-label="Ordenar projetos" data-i18n-attr="aria-label:sortProjects">
+        <span class="proj-sort__label" data-i18n="sortLabel">Ordenar:</span>
+        <button class="proj-sort__btn" type="button" data-sort="new" aria-pressed="true" data-i18n="sortNew">Mais recentes</button>
+        <button class="proj-sort__btn" type="button" data-sort="old" aria-pressed="false" data-i18n="sortOld">Mais antigos</button>
+        <button class="proj-sort__btn" type="button" data-sort="az" aria-pressed="false" data-i18n="sortAz">A a Z</button>
+      </div>
+      <div class="projects" id="projList"></div>
+      <nav class="pager" id="projPager" aria-label="Páginas de projetos" data-i18n-attr="aria-label:projPages" hidden></nav>
+      <aside class="cta" data-anim>
+        <div><h3 class="cta__title" data-i18n="ctaProjT">Quer um site assim para o seu negócio?</h3><p data-i18n="ctaProjP">Me diga o que você vende ou faz. Eu respondo com uma proposta por escrito.</p></div>
+        <div class="cta__btns"><a href="#contato" class="btn btn--primary" data-magnetic data-service="0" data-i18n="quote">Pedir orçamento</a><a class="btn btn--ghost" data-magnetic data-wa="waProj" target="_blank" rel="noopener" data-i18n="waProj">Conversar no WhatsApp</a></div>
+      </aside>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="section" id="servicos">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="servTitle">O que posso fazer por você</h2>
+        <p class="section__sub" data-i18n="servSub">Do primeiro rascunho à publicação, você fala direto comigo, que sou quem desenvolve.</p>
+      </header>
+      <div class="services" id="serviceList"></div>
+      <h3 class="process__title" data-i18n="procTitle">Como funciona, passo a passo</h3>
+      <div class="process-wrap" id="processWrap"><ol class="process" id="processList"></ol></div>
+      <aside class="cta" data-anim>
+        <div><h3 class="cta__title" data-i18n="ctaProcT">O primeiro passo é só uma conversa</h3><p data-i18n="ctaProcP">Ainda está decidindo? Conte a ideia mesmo assim e a gente vê junto o que faz sentido.</p></div>
+        <div class="cta__btns"><a href="#contato" class="btn btn--primary" data-magnetic data-service="4" data-i18n="ctaIdea">Contar minha ideia</a></div>
+      </aside>
+    </section>
 
     <!-- ============ SOBRE ============ -->
     <section class="section" id="sobre">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">01</span>
-        <h2 class="section__title" data-i18n="aboutTitle">Quem está<br /><em>por trás do código</em></h2>
+        <h2 class="section__title" data-i18n="aboutTitle">Quem é Lucas Cassidori</h2>
       </header>
       <div class="about__grid">
-        <div class="terminal" data-tilt>
+        <div class="about__visual">
+          <div class="holo-frame" data-tilt>
+            <img src="assets/hero.webp" width="632" height="411" loading="lazy" data-i18n-attr="alt:heroAlt" alt="Ilustração de Lucas Cassidori programando com café em um setup neon com hologramas de IA" />
+            <div class="holo-frame__scan" aria-hidden="true"></div>
+            <span class="corner corner--tl"></span><span class="corner corner--tr"></span><span class="corner corner--bl"></span><span class="corner corner--br"></span>
+          </div>
+          <div class="float-chip chip-ai" data-depth="30" aria-hidden="true"><b>AI</b> neural.link</div>
+          <div class="float-chip chip-code" data-depth="-24" aria-hidden="true"><code>await lucas.build();</code></div>
+          <div class="float-chip chip-stat" data-depth="18" aria-hidden="true"><span class="dot"></span> build: passing</div>
+        </div>
+        <div class="about__text">
+          <div id="aboutText"></div>
+          <a class="btn btn--ghost" data-magnetic data-link="cv" target="_blank" rel="noopener" data-i18n="cvDown">Baixar currículo (PDF)</a>
+        </div>
+      </div>
+      <div class="about__extras">
+        <div class="terminal">
           <div class="terminal__bar"><i></i><i></i><i></i><span>~/lucas/about.ts</span></div>
           <pre class="terminal__body"><code id="typeCode"></code><span class="caret"></span></pre>
         </div>
-        <div class="about__text" id="aboutText"></div>
-      </div>
-      <div class="about__extras">
-        <div class="block">
-          <h3 class="block__title" data-i18n="offTitle">// fora do código</h3>
+        <div class="about__side">
+          <h3 class="block__title" data-i18n="offTitle">Fora do trabalho</h3>
           <div class="offcode" id="offCode"></div>
-        </div>
-        <div class="block">
-          <h3 class="block__title" data-i18n="langsTitle">// idiomas</h3>
+          <h3 class="block__title" data-i18n="langsTitle">Idiomas</h3>
           <div class="langs" id="langs"></div>
         </div>
       </div>
@@ -123,49 +179,39 @@
     <!-- ============ EXPERIÊNCIA ============ -->
     <section class="section" id="experiencia">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">02</span>
-        <h2 class="section__title" data-i18n="expTitle">Experiência<br /><em>profissional</em></h2>
-        <p class="section__sub" data-i18n="expSub">Do primeiro emprego aos sistemas embarcados e à IA — role para percorrer a linha do tempo.</p>
+        <h2 class="section__title" data-i18n="expTitle">Onde já trabalhei</h2>
+        <p class="section__sub" data-i18n="expSub">Do primeiro emprego até a engenharia de software e a inteligência artificial. Role para acompanhar.</p>
       </header>
       <div class="tl" id="tlExp">
         <div class="tl__rail"><span class="tl__fill"></span><span class="tl__head"></span></div>
         <ol class="tl__list" id="expList"></ol>
       </div>
-    </section>
-
-    <!-- ============ PROJETOS ============ -->
-    <section class="section" id="projetos">
-      <header class="section__head">
-        <span class="section__idx" aria-hidden="true">03</span>
-        <h2 class="section__title" data-i18n="projTitle">Projetos<br /><em>em destaque</em></h2>
-        <p class="section__sub" data-i18n="projSub">Passe o mouse (ou foque com o teclado) em uma janela para ver mais telas, ou use as setas.</p>
-      </header>
-      <div class="proj-sort" id="projSort" role="group" aria-label="Ordenar projetos" data-i18n-attr="aria-label:sortProjects">
-        <span class="proj-sort__label" data-i18n="sortLabel">Ordenar:</span>
-        <button class="proj-sort__btn" type="button" data-sort="new" aria-pressed="true" data-i18n="sortNew">Mais recentes</button>
-        <button class="proj-sort__btn" type="button" data-sort="old" aria-pressed="false" data-i18n="sortOld">Mais antigos</button>
-        <button class="proj-sort__btn" type="button" data-sort="az" aria-pressed="false">A–Z</button>
+      <div class="more">
+        <button class="btn btn--ghost" type="button" id="expMore" aria-controls="expList" aria-expanded="false" hidden></button>
       </div>
-      <div class="projects" id="projList"></div>
-      <nav class="pager" id="projPager" aria-label="Páginas de projetos" data-i18n-attr="aria-label:projPages" hidden></nav>
+      <aside class="cta" data-anim>
+        <div><h3 class="cta__title" data-i18n="ctaJobT">Está contratando para o seu time?</h3><p data-i18n="ctaJobP">Também converso sobre vagas em engenharia de software, full stack, back-end e engenharia de IA.</p></div>
+        <div class="cta__btns"><a class="btn btn--primary" data-magnetic data-link="linkedin" target="_blank" rel="noopener" data-i18n="ctaLinkedin">Falar no LinkedIn</a><a class="btn btn--ghost" data-magnetic data-link="cv" target="_blank" rel="noopener" data-i18n="cvDown">Baixar currículo (PDF)</a></div>
+      </aside>
     </section>
 
     <!-- ============ FORMAÇÃO ============ -->
     <section class="section" id="formacao">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">04</span>
-        <h2 class="section__title" data-i18n="eduTitle">Formação<br /><em>acadêmica</em></h2>
-        <p class="section__sub" data-i18n="eduSub">Graduação em Engenharia de Computação e quatro especializações: IA, software, inovação e robótica.</p>
+        <h2 class="section__title" data-i18n="eduTitle">O que estudei</h2>
+        <p class="section__sub" data-i18n="eduSub">Graduação em Engenharia de Computação e quatro especializações: IA, software, inovação e robótica. Abra cada curso para ver os assuntos em linguagem simples.</p>
       </header>
       <div class="edu" id="eduList"></div>
+      <div class="more">
+        <button class="btn btn--ghost" type="button" id="eduMore" aria-controls="eduList" aria-expanded="false" hidden></button>
+      </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
     <section class="section" id="skills">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">05</span>
-        <h2 class="section__title" data-i18n="skillsTitle">Stack &amp;<br /><em>ferramentas</em></h2>
-        <p class="section__sub" data-i18n="skillsSub">Arraste a esfera para girar.</p>
+        <h2 class="section__title" data-i18n="skillsTitle">Tecnologias que uso</h2>
+        <p class="section__sub" data-i18n="skillsSub">São as ferramentas de trabalho. Você não precisa conhecer nenhuma delas: escolher a certa é parte do meu serviço. Arraste a esfera para girar.</p>
       </header>
       <div class="stack__wrap">
         <div class="sphere-stage" id="sphereStage">
@@ -179,29 +225,63 @@
     <!-- ============ CERTIFICADOS ============ -->
     <section class="section" id="certificados">
       <header class="section__head">
-        <span class="section__idx" aria-hidden="true">06</span>
-        <h2 class="section__title" data-i18n="certTitle">Licenças &amp;<br /><em>certificados</em></h2>
-        <p class="section__sub" data-i18n="certSub">Credenciais verificáveis: clique em "Exibir credencial" para conferir na plataforma emissora.</p>
+        <h2 class="section__title" data-i18n="certTitle">Certificados</h2>
+        <p class="section__sub" data-i18n="certSub">Clique em "Conferir certificado" para ver a confirmação no site de quem emitiu.</p>
       </header>
       <div class="certs" id="certList"></div>
-      <div class="certs__more">
+      <div class="more">
         <button class="btn btn--ghost" type="button" id="certMore" aria-controls="certList" aria-expanded="false" hidden></button>
+      </div>
+    </section>
+
+    <!-- ============ PERGUNTAS ============ -->
+    <section class="section" id="perguntas">
+      <div class="faq">
+        <header class="section__head">
+          <h2 class="section__title" data-i18n="faqTitle">Perguntas comuns</h2>
+          <p class="section__sub" data-i18n="faqSub">Ficou outra dúvida? Pergunte direto para mim.</p>
+          <a class="btn btn--ghost" data-magnetic data-wa="waFaq" target="_blank" rel="noopener" data-i18n="waFaq">Perguntar no WhatsApp</a>
+        </header>
+        <div class="faq__list" id="faqList"></div>
       </div>
     </section>
 
     <!-- ============ CONTATO ============ -->
     <section class="section" id="contato">
-      <div class="contact__card">
-        <p class="eyebrow"><span class="dot"></span> <span data-i18n="channel">canal aberto</span></p>
-        <h2 class="contact__title glitch" data-i18n="contactTitle" data-text="BORA CRIAR?">BORA CRIAR?</h2>
-        <p class="contact__lead" data-i18n="contactLead">Aberto a oportunidades em Software Engineering, Full Stack, Backend e AI Engineering.</p>
-        <div class="contact__grid" id="contactGrid"></div>
+      <div class="contact">
+        <div class="contact__copy">
+          <h2 class="contact__title glitch" data-i18n="contactTitle" data-text="Conte sua ideia">Conte sua ideia</h2>
+          <p class="contact__lead" data-i18n="contactFree">Escreva do seu jeito, sem termo técnico. A mensagem abre pronta no WhatsApp e você confere antes de enviar.</p>
+          <form class="brief" id="brief">
+            <label for="briefName" data-i18n="fName">Seu nome</label>
+            <input id="briefName" name="name" type="text" autocomplete="name" />
+            <label for="briefType" data-i18n="fType">Tipo de projeto</label>
+            <select id="briefType" name="type"></select>
+            <label for="briefMsg" data-i18n="fMsg">O que você quer resolver?</label>
+            <textarea id="briefMsg" name="message" rows="4"></textarea>
+            <div class="brief__send">
+              <a class="btn btn--primary" data-magnetic id="briefWa" target="_blank" rel="noopener" data-i18n="sendWa">Enviar pelo WhatsApp</a>
+              <a class="btn btn--ghost" data-magnetic id="briefMail" data-i18n="sendMail">Enviar por e-mail</a>
+            </div>
+          </form>
+        </div>
+        <div class="contact__side">
+          <h3 class="block__title" data-i18n="channel">Outros jeitos de falar comigo</h3>
+          <div class="contact__grid" id="contactGrid"></div>
+          <p class="contact__jobs" data-i18n="contactLead">Também estou aberto a vagas em engenharia de software, full stack, back-end e engenharia de IA.</p>
+        </div>
       </div>
     </section>
   </main>
 
+  <a class="wa-float" id="waFloat" data-wa="waFloat" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-i18n-attr="aria-label:waProj">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path id="waLogo" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <svg class="wa-float__g" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><use href="#waLogo" /></svg>
+    <svg class="wa-float__g" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><use href="#waLogo" /></svg>
+  </a>
+
   <footer class="footer">
-    <span>© <span id="year"></span> Lucas Cassidori</span>
+    <span>© <span id="year"></span> Lucas Cassidori.</span>
   </footer>
 
   <script src="data/profile.js"></script>
@@ -211,6 +291,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script type="module" src="js/scene.js"></script>
+  <script src="js/head-data.js"></script>
+  <script type="module" src="js/head.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
