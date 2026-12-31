@@ -2,11 +2,11 @@
 
 <img src="assets/logo.png" width="96" alt="Logo LC" />
 
-# Lucas Cassidori — Portfólio
+# Lucas Cassidori: portfólio
 
-**Engenheiro de Computação · Desenvolvedor Full Stack · IA**
+**Desenvolvimento de software, sites e agentes de IA**
 
-Landing page pessoal com estética cyberpunk/neon, cena 3D em tempo real e animações guiadas pelo scroll.
+Site pessoal em português e inglês, com cabeça holográfica em 3D, projetos no ar e pedido de orçamento pelo WhatsApp.
 
 ### 🔗 [devcassidori.github.io/Site](https://devcassidori.github.io/Site/)
 
@@ -26,21 +26,25 @@ Landing page pessoal com estética cyberpunk/neon, cena 3D em tempo real e anima
 ## 📸 Preview
 
 <p align="center">
-  <img src="docs/screenshots/01-hero-desktop.jpg" alt="Hero do portfólio no desktop" width="100%" />
+  <img src="docs/screenshots/01-hero-desktop.jpg" alt="Abertura com a cabeça holográfica no desktop" width="100%" />
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/02-sobre-desktop.jpg" alt="Seção Sobre com terminal digitando" /><p align="center"><sub><b>Sobre</b> — terminal com typewriter</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/03-experiencia-desktop.jpg" alt="Timeline 3D de experiência" /><p align="center"><sub><b>Experiência</b> — timeline 3D guiada pelo scroll</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/11-projetos-desktop.jpg" alt="Seção de projetos" /><p align="center"><sub><b>Projetos</b>: 4 por página, em janelas navegáveis</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/12-servicos-desktop.jpg" alt="Seção de serviços" /><p align="center"><sub><b>Serviços</b>: cada um leva ao pedido já preenchido</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/04-formacao-desktop.jpg" alt="Cards de formação acadêmica" /><p align="center"><sub><b>Formação</b> — cards expansíveis</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/05-skills-desktop.jpg" alt="Esfera 3D de tecnologias" /><p align="center"><sub><b>Skills</b> — esfera 3D arrastável</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/02-sobre-desktop.jpg" alt="Seção Sobre" /><p align="center"><sub><b>Sobre</b>: quadro holográfico e terminal</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/03-experiencia-desktop.jpg" alt="Linha do tempo de experiência" /><p align="center"><sub><b>Experiência</b>: linha do tempo que acompanha a rolagem</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/06-certificados-desktop.jpg" alt="Crachás de certificados" /><p align="center"><sub><b>Certificados</b> — crachás holográficos com credencial</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/07-contato-desktop.jpg" alt="Seção de contato" /><p align="center"><sub><b>Contato</b> — cards com hover neon</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/04-formacao-desktop.jpg" alt="Formação acadêmica" /><p align="center"><sub><b>Formação</b>: cursos que abrem com os assuntos</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/05-skills-desktop.jpg" alt="Esfera 3D de tecnologias" /><p align="center"><sub><b>Tecnologias</b>: esfera 3D que gira ao arrastar</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/06-certificados-desktop.jpg" alt="Certificados" /><p align="center"><sub><b>Certificados</b>: com link de verificação</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/07-contato-desktop.jpg" alt="Seção de contato" /><p align="center"><sub><b>Contato</b>: mensagem pronta para o WhatsApp ou e-mail</sub></p></td>
   </tr>
 </table>
 
@@ -57,52 +61,54 @@ Landing page pessoal com estética cyberpunk/neon, cena 3D em tempo real e anima
 
 ## ✨ Destaques
 
-- **Cena 3D em tempo real** (Three.js): piso quadriculado neon com ondulação via shader, partículas de dados, núcleo holográfico com anéis e prédios em wireframe. A câmera segue o mouse e "mergulha" na cena conforme a rolagem.
-- **Intro de boot** estilo terminal, seguida do nome entrando letra a letra com rotação 3D e efeito *glitch* periódico.
-- **Hero** com a ilustração em um quadro holográfico que inclina com o mouse, chips flutuantes com parallax e cantos neon.
-- **Timeline de experiência** com trilho que se preenche no scroll e cards que entram girando em 3D.
-- **Formação** em cards expansíveis (abertos no desktop, recolhidos no celular).
-- **Esfera 3D de skills** arrastável, animada só quando está visível.
-- **Certificados** como crachás holográficos com validade, código e link para a credencial verificável.
-- **Contato** com cards de hover neon: borda em gradiente, luz que segue o cursor, ícone preenchido e seta animada.
-- **Navegação** com rolagem suave (Lenis), destaque da seção atual e menu hambúrguer em tela cheia no mobile.
-- **100% responsivo**, testado em 320, 375, 768, 1024 e 1440px sem rolagem horizontal.
-- **Acessibilidade**: respeita `prefers-reduced-motion`, foco visível, `aria-*` no menu e nos cards expansíveis.
+- **Cabeça holográfica** (Three.js) que se mexe, olha em volta e pisca sozinha. O formato fica em `js/head-data.js`, um arquivo de cerca de 33 KB, sem modelo 3D externo.
+- **Fundo 3D** com piso quadriculado, partículas e prédios em linhas. Desenha menos quadros depois da abertura e baixa a resolução se o aparelho não der conta.
+- **Pedido de orçamento** que monta a mensagem para WhatsApp ou e-mail. Os botões de serviço já escolhem o tipo de projeto.
+- **Botão flutuante de WhatsApp** com efeito glitch, escondido quando o formulário está na tela.
+- **Projetos** com 4 por página, ordenação e várias telas de cada site.
+- **Experiência, formação e certificados** mostram os 3 mais recentes, com botão "Ver mais".
+- **Português e inglês**, com troca que mantém a posição na página.
+- **SEO**: dados estruturados, imagem de compartilhamento, `sitemap.xml` e versões por idioma.
+- **Responsivo**, testado em 14 tamanhos de tela, de 320 a 2560 px, inclusive celular deitado.
+- **Acessibilidade**: respeita `prefers-reduced-motion`, foco visível, menu controlável pelo teclado e `aria-*` nos componentes que abrem e fecham.
 
 ## 🧭 Seções
 
-| # | Seção | Conteúdo |
-|---|---|---|
-| — | **Hero** | Nome, cargo, resumo e chamadas para ação |
-| 01 | **Sobre** | Apresentação, terminal "about.ts", hobbies e idiomas |
-| 02 | **Experiência** | Adar Tecidos, MGE Broadcast (projeto de telemetria na SET Expo 2025), TCS, Uber e Santa Casa |
-| 03 | **Formação** | Pós em Engenharia de IA e MBA em Engenharia de Software (Impacta), MBA em Inovação Digital e Pós em Engenharia Robótica (Anhanguera), Engenharia de Computação (São Judas) |
-| 04 | **Skills** | Linguagens, front-end, back-end, bancos, cloud & DevOps, IA, arquitetura e ferramentas |
-| 05 | **Certificados** | Google AI Professional, Oracle OCI AI Foundations, Certiprof (Scrum, Prompt Engineering, Lifelong Learning) |
-| 06 | **Contato** | LinkedIn, GitHub, e-mail, WhatsApp, Instagram e currículo em PDF |
+| Seção | Conteúdo |
+|---|---|
+| **Abertura** | Boas-vindas, resumo, pedido de orçamento e projetos |
+| **Projetos** | Sites publicados, com telas e link |
+| **Serviços** | O que é oferecido e como funciona o trabalho, passo a passo |
+| **Sobre** | Apresentação, terminal, hobbies e idiomas |
+| **Experiência** | Linha do tempo profissional |
+| **Formação** | Pós-graduações, MBAs e graduação |
+| **Tecnologias** | Esfera 3D e grupos de ferramentas |
+| **Certificados** | Lista com link para a credencial |
+| **Perguntas** | Dúvidas comuns de quem vai contratar |
+| **Contato** | Formulário de pedido e outros canais |
 
-## 🎨 Design system "Neon-Grid"
+## 🎨 Design system
 
-Derivado da arte da capa: noite azul-petróleo, ciano elétrico e verde-água. Todos os tokens ficam em [`css/tokens.css`](css/tokens.css).
+Azul-petróleo com ciano como cor de ação. Todos os tokens ficam em [`css/tokens.css`](css/tokens.css).
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--c-void` | `#03070c` | fundo mais profundo |
-| `--c-abyss` | `#061019` | fundo da página |
-| `--c-cyan` | `#00e5ff` | cor primária, holograma |
-| `--c-aqua` | `#19f5b4` | cor secundária, destaques |
-| `--c-violet` | `#7b5cff` | acento raro (glitch) |
+| `--c-void` | `#08141b` | fundo da abertura e da cena 3D |
+| `--c-abyss` | `#0b1a23` | fundo da página |
+| `--c-panel` | `#11262f` | superfícies |
+| `--c-cyan` | `#4fd8ea` | ações, links e foco |
+| `--c-aqua` | `#5fe0b0` | disponibilidade e detalhes |
+| `--c-violet` | `#b9a5ff` | terminal e glitch |
 
-- **Tipografia**: [Orbitron](https://fonts.google.com/specimen/Orbitron) (títulos), [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) (texto) e [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (código e rótulos), em escala fluida com `clamp()`.
-- **Forma**: cantos chanfrados (`--clip-chamfer`), bordas finas em ciano e brilho em camadas (`--glow-*`).
-- **Movimento**: curvas `expo` (`--ease-out`) e durações em tokens, zeradas com `prefers-reduced-motion`.
+- **Tipografia**: [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) (títulos), [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) (texto) e [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (código), em escala fluida com `clamp()`.
+- **Movimento**: durações e curvas em tokens, desligadas com `prefers-reduced-motion`.
 
 ## 🛠️ Tecnologias
 
 | Biblioteca | Para quê |
 |---|---|
-| [Three.js](https://threejs.org/) `0.160` | Cena 3D de fundo (shaders próprios para o grid e as partículas) |
-| [GSAP](https://gsap.com/) `3.12` + ScrollTrigger | Intro, entradas 3D, timeline e parallax |
+| [Three.js](https://threejs.org/) `0.160` | Cabeça holográfica e fundo 3D, com shaders próprios |
+| [GSAP](https://gsap.com/) `3.12` + ScrollTrigger | Abertura, entradas em 3D, linha do tempo e profundidade na rolagem |
 | [Lenis](https://lenis.darkroom.engineering/) `1.1` | Rolagem suave |
 
 Sem build e sem `npm install`: é HTML, CSS e JavaScript puros, com as bibliotecas carregadas por CDN.
@@ -111,21 +117,23 @@ Sem build e sem `npm install`: é HTML, CSS e JavaScript puros, com as bibliotec
 
 ```
 .
-├── index.html             # marcação da landing page
+├── index.html             # marcação da página e SEO
+├── sitemap.xml
 ├── css/
 │   ├── tokens.css         # design system (cores, tipografia, espaçamento, movimento)
 │   └── styles.css         # componentes e layout responsivo
 ├── js/
-│   ├── scene.js           # cena 3D (Three.js)
-│   └── main.js            # renderização do conteúdo, animações e interações
+│   ├── i18n.js            # idioma, textos fixos em inglês e transição entre seções
+│   ├── main.js            # renderização do conteúdo, animações e interações
+│   ├── scene.js           # fundo 3D
+│   ├── head.js            # cabeça holográfica
+│   └── head-data.js       # formato da cabeça (gerado, não edite à mão)
 ├── data/
-│   └── profile.js         # TODO o conteúdo do site — edite aqui
-├── assets/
-│   ├── hero.webp          # ilustração da hero (632×411)
-│   ├── favicon.svg        # favicon principal
-│   ├── favicon-32.png     # favicon para navegadores sem suporte a SVG
-│   ├── apple-touch-icon.png
-│   └── logo.png           # logo usada no README
+│   ├── profile.js         # conteúdo em português: edite aqui
+│   └── profile.en.js      # tradução para o inglês
+├── tools/
+│   └── build-head.mjs     # gera js/head-data.js
+├── assets/                # ilustração, favicons, currículos, og.jpg e telas dos projetos
 ├── docs/screenshots/      # imagens deste README
 └── server.js              # servidor local de desenvolvimento (Node, sem dependências)
 ```
@@ -142,23 +150,27 @@ node server.js
 
 Abra **http://localhost:5173**.
 
-> O fundo 3D usa ES modules, que os navegadores bloqueiam ao abrir o `index.html` direto do disco (`file://`). Por isso o servidor local é necessário — qualquer servidor estático funciona (ex.: `npx serve`, extensão Live Server do VS Code).
+> O 3D usa ES modules, que os navegadores bloqueiam ao abrir o `index.html` direto do disco (`file://`). Por isso o servidor local é necessário. Qualquer servidor estático funciona (ex.: `npx serve`, extensão Live Server do VS Code).
 
 ## ✏️ Editando o conteúdo
 
-Todo o texto do site está em [`data/profile.js`](data/profile.js):
+O conteúdo está em [`data/profile.js`](data/profile.js). A tradução fica em [`data/profile.en.js`](data/profile.en.js) e segue **a mesma ordem dos itens**: ao incluir, remover ou mover algo em um arquivo, faça o mesmo no outro.
 
 | Chave | Onde aparece |
 |---|---|
-| `headline`, `role`, `location` | Hero e terminal |
+| `headline`, `role`, `location` | Abertura e terminal |
+| `services`, `process`, `faq` | Serviços, etapas do trabalho e perguntas |
+| `projects` | Projetos (`slug` é a pasta em `assets/projetos/`) |
 | `about`, `offCode`, `languages` | Sobre |
-| `experience` | Timeline de experiência (`highlight` cria o destaque de projeto) |
-| `education` | Cards de formação (`points` são os tópicos de cada curso) |
-| `skillGroups`, `sphereSkills` | Grupos de skills e esfera 3D |
-| `certificates` | Crachás (`url` é o link da credencial; `expires` e `code` são opcionais) |
-| `links` | Contato, menu e botão de CV |
+| `experience` | Linha do tempo (`highlight` cria o destaque de projeto) |
+| `education` | Formação (`points` são os tópicos de cada curso) |
+| `skillGroups`, `sphereSkills` | Grupos de tecnologias e esfera 3D |
+| `certificates` | Certificados (`url` é o link da credencial) |
+| `links` | Contato, menu e currículo |
 
-Para trocar a imagem da hero, substitua `assets/hero.webp` e ajuste `width`/`height` no `<img>` do `index.html` e o `aspect-ratio` de `.holo-frame img` em `css/styles.css`.
+O título da abertura fica no `index.html` (português) e em `js/i18n.js` (inglês). Cada tela de projeto tem duas versões: `01.webp` e `01-640.webp`, esta com 640 px de largura para celulares.
+
+Para mudar o rosto da cabeça holográfica, edite `tools/build-head.mjs` e rode `node tools/build-head.mjs`.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -168,7 +180,7 @@ O site é publicado direto da branch `main`:
 2. **Source**: *Deploy from a branch*
 3. **Branch**: `main` · pasta `/ (root)` → **Save**
 
-Em 1–2 minutos ele fica disponível em **https://devcassidori.github.io/Site/**. A cada `git push` na `main`, o Pages publica a nova versão automaticamente.
+Em 1 a 2 minutos ele fica disponível em **https://devcassidori.github.io/Site/**. A cada `git push` na `main`, o Pages publica a nova versão automaticamente.
 
 ## 📬 Contato
 
@@ -178,4 +190,4 @@ Em 1–2 minutos ele fica disponível em **https://devcassidori.github.io/Site/*
 
 ---
 
-<p align="center"><sub>Feito com café, código e neon ☕⚡</sub></p>
+<p align="center"><sub>Feito com café e código ☕</sub></p>

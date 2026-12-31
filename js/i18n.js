@@ -1,4 +1,4 @@
-/* Idioma (pt / en) — escolhe o conteúdo, traduz os textos fixos da página e faz a
+/* Idioma (pt / en): escolhe o conteúdo, traduz os textos fixos da página e faz a
    transição com glitch ao trocar. Carregado depois de data/profile*.js e antes de main.js. */
 (() => {
   const KEY = "lang", FLAG = "lang-glitch";
@@ -16,14 +16,13 @@
   /* ---------- textos ---------- */
   const STR = {
     pt: {
-      nav: ["Sobre", "Experiência", "Projetos", "Formação", "Skills", "Certificados", "Contato"],
-      marquee: ["Full Stack", "C# .NET", "React", "TypeScript", "Python", "IA Generativa", "Azure", "AWS", "Clean Architecture", "Next.js"],
-      privateRepo: "repositório privado", preview: "Ver preview ↗", repo: "Repositório ↗", privateNote: "🔒 Repositório privado · somente prints",
+      nav: ["Projetos", "Serviços", "Sobre", "Experiência", "Formação", "Tecnologias", "Certificados", "Perguntas", "Contato"],
+      marquee: ["Desenvolvimento de software", "Agentes de IA", "Sites", "Engenharia de software", "Automação", "Sistemas web", "Inteligência artificial", "C# e .NET", "React", "Python"],
+      privateRepo: "repositório privado", preview: "Visitar o site ↗", repo: "Ver o código ↗", privateNote: "Repositório privado · somente prints",
       gallery: "galeria", screensOf: "Telas do projeto", prevShot: "Tela anterior", nextShot: "Próxima tela", seeShot: "Ver tela",
       prevPage: "Página anterior", nextPage: "Próxima página", page: "Página", of: "de",
-      eduOpen: "ver grade do curso", eduClose: "recolher",
-      issued: "emitido em", credential: "Exibir credencial", certLess: "Mostrar menos ↑", certMore: (n) => `Ver mais ${n} certificados ↓`,
-      msg: "Mande uma mensagem", cv: "Currículo", cvSub: "Baixar PDF",
+      eduOpen: "ver o que estudei", eduClose: "recolher",
+      issued: "emitido em", credential: "Conferir certificado", certLess: "Mostrar menos ↑", expMore: (n) => `Ver mais ${n} experiências ↓`, eduMore: (n) => `Ver mais ${n} formações ↓`, certMore: (n) => `Ver mais ${n} certificados ↓`,
       boot: [
         "> inicializando cassidori.os v6.0 ...",
         "> carregando módulos: [.net] [react] [ai] <span class=ok>OK</span>",
@@ -32,18 +31,21 @@
         "> renderizando grid holográfico ..... <span class=ok>OK</span>",
         "> bem-vindo.",
       ],
+      openMenu: "Abrir menu", closeMenu: "Fechar menu",
+      waHello: "Olá, Lucas! Vi seu site e quero conversar sobre um projeto.", waAsk: "Olá, Lucas! Vi seu site e tenho uma dúvida.",
+      otherType: "Outro / ainda não sei", hello: "Olá, Lucas!", iam: "Meu nome é", want: "Tipo de projeto:", subject: "Pedido de orçamento",
+      msg: "Mande uma mensagem", cv: "Currículo", cvSub: "Baixar PDF",
       degrees: ["Eng. Computação", "MBA Eng. Software", "Pós Eng. de IA"], build: "seu próximo projeto", codeComment: "// quem sou eu, em TypeScript",
       switching: "trocando idioma", switchTo: "Mudar para inglês",
     },
     en: {
-      nav: ["About", "Experience", "Projects", "Education", "Skills", "Certificates", "Contact"],
-      marquee: ["Full Stack", "C# .NET", "React", "TypeScript", "Python", "Generative AI", "Azure", "AWS", "Clean Architecture", "Next.js"],
-      privateRepo: "private repository", preview: "Live preview ↗", repo: "Repository ↗", privateNote: "🔒 Private repository · screenshots only",
+      nav: ["Projects", "Services", "About", "Experience", "Education", "Technologies", "Certificates", "Questions", "Contact"],
+      marquee: ["Software development", "AI agents", "Websites", "Software engineering", "Automation", "Web systems", "Artificial intelligence", "C# and .NET", "React", "Python"],
+      privateRepo: "private repository", preview: "Visit the site ↗", repo: "See the code ↗", privateNote: "Private repository · screenshots only",
       gallery: "gallery", screensOf: "Screens of project", prevShot: "Previous screen", nextShot: "Next screen", seeShot: "See screen",
       prevPage: "Previous page", nextPage: "Next page", page: "Page", of: "of",
-      eduOpen: "see curriculum", eduClose: "collapse",
-      issued: "issued", credential: "Show credential", certLess: "Show less ↑", certMore: (n) => `Show ${n} more certificates ↓`,
-      msg: "Send me a message", cv: "Résumé", cvSub: "Download PDF",
+      eduOpen: "see what I studied", eduClose: "collapse",
+      issued: "issued", credential: "Check certificate", certLess: "Show less ↑", expMore: (n) => `Show ${n} more jobs ↓`, eduMore: (n) => `Show ${n} more courses ↓`, certMore: (n) => `Show ${n} more certificates ↓`,
       boot: [
         "> booting cassidori.os v6.0 ...",
         "> loading modules: [.net] [react] [ai] <span class=ok>OK</span>",
@@ -52,6 +54,10 @@
         "> rendering holographic grid ...... <span class=ok>OK</span>",
         "> welcome.",
       ],
+      openMenu: "Open menu", closeMenu: "Close menu",
+      waHello: "Hi, Lucas! I saw your website and want to talk about a project.", waAsk: "Hi, Lucas! I saw your website and have a question.",
+      otherType: "Other / not sure yet", hello: "Hi, Lucas!", iam: "My name is", want: "Project type:", subject: "Quote request",
+      msg: "Send me a message", cv: "Résumé", cvSub: "Download PDF",
       degrees: ["B.Eng. Computer Eng.", "MBA Software Eng.", "Postgrad AI Eng."], build: "your next project", codeComment: "// who I am, in TypeScript",
       switching: "switching language", switchTo: "Switch to Portuguese",
     },
@@ -59,33 +65,46 @@
 
   // textos fixos do index.html (o português já está no HTML)
   const HTML_EN = {
-    eyebrow: "system online · open to opportunities",
-    badge: "FULL STACK DEV",
-    explore: "Explore profile", talk: "Let's talk",
+    eyebrow: "Available for freelance projects and open to jobs",
+    quote: "Get a quote", seeWork: "See projects",
+    heroHi: "Welcome!", heroTitle: "Websites, systems and AI agents that make your business leaner and smarter",
     heroAlt: "Illustration of Lucas Cassidori coding with coffee in a neon setup with AI holograms",
-    aboutTitle: "Who's behind<br /><em>the code</em>",
-    offTitle: "// off the code", langsTitle: "// languages",
-    expTitle: "Professional<br /><em>experience</em>",
-    expSub: "From my first job to embedded systems and AI — scroll through the timeline.",
-    projTitle: "Featured<br /><em>projects</em>",
-    projSub: "Hover (or focus with the keyboard) a window to see more screens, or use the arrows.",
+    projTitle: "See some of my projects already online",
+    projSub: "Hover or swipe each window to see more screens. The arrows work too.",
     sortLabel: "Sort:", sortNew: "Newest", sortOld: "Oldest",
-    eduTitle: "Academic<br /><em>background</em>",
-    eduSub: "Bachelor's in Computer Engineering and four specializations: AI, software, innovation and robotics.",
-    skillsTitle: "Stack &amp;<br /><em>tools</em>", skillsSub: "Drag the sphere to spin it.",
-    certTitle: "Licenses &amp;<br /><em>certifications</em>",
-    certSub: "Verifiable credentials: click \"Show credential\" to check them on the issuer's platform.",
-    channel: "channel open", contactTitle: "LET'S BUILD?",
-    contactLead: "Open to opportunities in Software Engineering, Full Stack, Backend and AI Engineering.",
-    cvMenu: "Résumé",
+    servTitle: "What I can do for you", servSub: "From first draft to launch, you talk directly to me, the person building it.",
+    procTitle: "How it works, step by step",
+    aboutTitle: "Who is Lucas Cassidori", cvDown: "Download résumé (PDF)",
+    offTitle: "Outside work", langsTitle: "Languages",
+    expTitle: "Where I've worked",
+    expSub: "From my first job to software engineering and artificial intelligence. Scroll to follow along.",
+    eduTitle: "What I studied",
+    eduSub: "Bachelor's in Computer Engineering and four specializations: AI, software, innovation and robotics. Open each course to see its topics in plain language.",
+    skillsTitle: "Technologies I use", skillsSub: "These are my working tools. You don't need to know any of them: picking the right one is part of my job. Drag the sphere to spin it.",
+    certTitle: "Certificates",
+    certSub: "Click \"Check certificate\" to see the confirmation on the issuer's own site.",
+    channel: "Other ways to reach me", contactTitle: "Tell me your idea",
+    contactFree: "Write it your way, no tech terms needed. The message opens ready in WhatsApp and you check it before sending.",
+    fName: "Your name", fType: "Project type", fMsg: "What do you want to solve?", sendWa: "Send on WhatsApp", sendMail: "Send by email",
+    contactLead: "I'm also open to jobs in software engineering, full stack, back-end and AI engineering.",
+    cvMenu: "Résumé", sortAz: "A to Z",
+    headAlt: "Holographic head representing an artificial intelligence, moving and blinking",
+    ctaProjT: "Want a website like these for your business?", ctaProjP: "Tell me what you sell or do. I'll reply with a written proposal.", waProj: "Chat on WhatsApp",
+    ctaProcT: "The first step is just a conversation", ctaProcP: "Still deciding? Tell me the idea anyway and we'll work out together what makes sense.", ctaIdea: "Share my idea",
+    ctaJobT: "Hiring for your team?", ctaJobP: "I'm also happy to talk about jobs in software engineering, full stack, back-end and AI engineering.", ctaLinkedin: "Message me on LinkedIn",
+    faqTitle: "Common questions", faqSub: "Have another question? Ask me directly.", waFaq: "Ask on WhatsApp",
     // atributos
-    home: "Home", sections: "Sections", openMenu: "Open menu", sortProjects: "Sort projects", projPages: "Project pages",
+    home: "Home", techs: "Technologies", sections: "Sections", openMenu: "Open menu", sortProjects: "Sort projects", projPages: "Project pages",
   };
 
   const S = STR[LANG];
   window.I18N = { lang: LANG, t: (k, ...a) => (typeof S[k] === "function" ? S[k](...a) : S[k]) };
 
   if (LANG === "en") {
+    document.title = "Cassidori | Software development and AI agents";
+    const meta = (sel, attr, v) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, v); };
+    meta('meta[name="description"]', "content", "Lucas Cassidori, software engineer in São Paulo, builds websites, systems and AI agents (programs that answer customers and do tasks for you). Get a quote.");
+    meta('link[rel="canonical"]', "href", "https://devcassidori.github.io/Site/?lang=en");
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const v = HTML_EN[el.dataset.i18n];
       if (v != null) el.innerHTML = v;
@@ -107,7 +126,7 @@
     b.addEventListener("click", () => switchLang(LANG === "en" ? "pt" : "en"));
   });
 
-  /* ---------- motor do glitch (reutilizado na troca de idioma e nos links do menu) ---------- */
+  /* ---------- motor do glitch da troca de idioma ---------- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
   let fx = null, fxd = null, bars1 = [], bars2 = [], raf = 0, last = 0;
@@ -169,7 +188,7 @@
     o.classList.add("is-on", "is-burst");
     void fade.offsetWidth; // aplica o estado inicial antes de escurecer
     o.classList.add("is-dark");
-    fadeEnd(fade, 260)
+    fadeEnd(fade, 180)
       .then(() => {
         if (id !== navId) return;
         jump();
