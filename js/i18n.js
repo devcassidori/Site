@@ -103,7 +103,7 @@
     document.title = "Cassidori | Software development and AI agents";
     const meta = (sel, attr, v) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, v); };
     meta('meta[name="description"]', "content", "Lucas Cassidori, software engineer in São Paulo, builds websites, systems and AI agents (programs that answer customers and do tasks for you). Get a quote.");
-    meta('link[rel="canonical"]', "href", "https://devcassidori.github.io/Site/?lang=en");
+    meta('link[rel="canonical"]', "href", "https://www.cassidori.dev/?lang=en");
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const v = HTML_EN[el.dataset.i18n];
       if (v != null) el.innerHTML = v;

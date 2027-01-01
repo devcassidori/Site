@@ -128,7 +128,7 @@ Sem build e sem `npm install`: é HTML, CSS e JavaScript puros, com as bibliotec
 ├── data/
 │   ├── profile.js         # conteúdo em português: edite aqui
 │   └── profile.en.js      # tradução para o inglês
-├── assets/                # ilustração, favicons, currículos, og.jpg e telas dos projetos
+├── assets/                # ilustração, favicons, currículos, og-logo.jpg e telas dos projetos
 ├── docs/screenshots/      # imagens deste README
 └── server.js              # servidor local de desenvolvimento (Node, sem dependências)
 ```
