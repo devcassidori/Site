@@ -289,7 +289,6 @@ window.PROFILE = {
       text: "Site da Igreja Comunidade de Jesus, no Imirim (SP). Abre com uma cruz de luz em 3D sobre as montanhas, conta o tempo que falta para o próximo culto, recebe ofertas por Pix com QR Code e toca o CJ Podcast na própria página. Tem até um lampião em 3D.",
       tags: ["React", "TypeScript", "Three.js", "Tailwind", "GSAP", "Vite"],
       preview: "https://comunidadedejesus.vercel.app/",
-      repo: "https://github.com/devcassidori/ComunidadeDeJesus",
       shots: ["Abertura em 3D", "Sobre nós, com lampião em 3D", "Cultos com contagem regressiva", "Dízimo e oferta por Pix", "CJ Podcast", "Aplicativo"],
     },
     {
@@ -300,7 +299,6 @@ window.PROFILE = {
       text: "Página do coach Marcio Rancan Filho (CrossFit, HYROX e treino pessoal). Tem vídeos na abertura, versão clara e escura, um iPhone desenhado só com código e SEO com dados estruturados, que são etiquetas para o Google entender do que a página trata.",
       tags: ["HTML", "CSS", "JavaScript", "SEO", "PWA"],
       preview: "https://mrfcrossfit.vercel.app/",
-      repo: "https://github.com/devcassidori/MRFcrossfit",
       shots: ["Abertura no tema escuro", "Abertura no tema claro", "Sobre o coach", "Modalidades", "App Prepare Seu Corpo", "Contato"],
     },
     {
@@ -311,7 +309,6 @@ window.PROFILE = {
       text: "Página de uma academia de Jiu-Jitsu inspirada na Akatsuki, do anime Naruto. O olho Sharingan em 3D segue o cursor, as chamas negras (Amaterasu) são desenhadas na hora pela placa de vídeo, com WebGL, e corvos fazem a troca de tela. Tem cartões de faixa que inclinam e formulário para novos alunos.",
       tags: ["Three.js", "GLSL", "WebGL", "Canvas", "JavaScript"],
       preview: "https://akatsukibjj.vercel.app/",
-      repo: "https://github.com/devcassidori/AkatsukiBJJ",
       shots: ["Abertura com Sharingan em 3D", "Amaterasu e Mangekyō", "Organização", "Hierarquia das faixas", "Jutsus", "Planos"],
     },
     {
@@ -322,7 +319,6 @@ window.PROFILE = {
       text: "Página preta e dourada para um tatuador. O fundo de pele de pantera é gerado por código, a máquina de tatuagem foi modelada em 3D, a galeria tem filtro por estilo e o cliente marca horário direto no WhatsApp.",
       tags: ["Three.js", "Canvas", "JavaScript", "HTML", "CSS"],
       preview: "https://robtattoo.vercel.app/",
-      repo: "https://github.com/devcassidori/RobTattoo",
       shots: ["Página inicial", "Sobre o tatuador", "Máquina de tatuagem em 3D", "Galeria de trabalhos", "Estilos"],
     },
     {
@@ -333,7 +329,6 @@ window.PROFILE = {
       text: "Site de uma loja de impressão 3D em que dá para mexer nos produtos: a impressora imprime conforme você rola a página, as peças giram, há um modo que brilha no escuro e o chaveiro personalizado aparece pronto enquanto você escolhe.",
       tags: ["React", "TypeScript", "Three.js", "Tailwind", "Vite"],
       preview: "https://universodaimaginacao.vercel.app/",
-      repo: "https://github.com/devcassidori/universo3d",
       shots: ["Página inicial", "Impressora 3D que anda com a rolagem", "Criações em 3D para girar", "Seção que brilha no escuro", "Chaveiro personalizado"],
     },
     {
@@ -344,7 +339,6 @@ window.PROFILE = {
       text: "Página de uma oficina de bikes no Limão (SP). A logo é uma moeda em 3D dentro de uma roda, e uma bicicleta de carbono se monta peça por peça enquanto você rola. A galeria gira em 3D e há um painel reservado (CMS, feito com Supabase) para editar todo o conteúdo sem mexer em código.",
       tags: ["Three.js", "GSAP", "Lenis", "Supabase", "JavaScript"],
       preview: "https://duhbikepoint.vercel.app/",
-      repo: "https://github.com/devcassidori/duhbikepoint",
       shots: ["Abertura com roda em 3D", "Bike em 3D se montando", "Bike em 3D montada", "Serviços", "Modalidades", "Galeria giratória"],
     },
   ],

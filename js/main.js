@@ -82,7 +82,7 @@
   $("#projList").innerHTML = P.projects
     .map((p, pi) => {
       const src = (i) => shot(p.slug, i);
-      const addr = p.preview ? host(p.preview) : p.repo ? host(p.repo) : T("privateRepo");
+      const addr = p.preview ? host(p.preview) : T("privateRepo");
       return `
       <article class="proj" data-anim>
         <div class="win" tabindex="0" role="group" aria-roledescription="${T("gallery")}" aria-label="${T("screensOf")} ${esc(p.name)}" data-proj="${pi}">
@@ -111,7 +111,6 @@
           ${tagsHTML(p.tags)}
           <div class="proj__links">
             ${p.preview ? `<a class="btn btn--primary btn--sm" href="${esc(p.preview)}" target="_blank" rel="noopener">${T("preview")}</a>` : ""}
-            ${p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">${T("repo")}</a>` : ""}
             ${p.private ? `<span class="proj__lock">${T("privateNote")}</span>` : ""}
           </div>
         </div>

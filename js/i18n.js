@@ -18,7 +18,7 @@
     pt: {
       nav: ["Sobre", "Projetos", "Serviços", "Experiência", "Formação", "Tecnologias", "Certificados", "Perguntas", "Contato"],
       marquee: ["Desenvolvimento de software", "Agentes de IA", "Sites", "Engenharia de software", "Automação", "Sistemas web", "Inteligência artificial", "C# e .NET", "React", "Python"],
-      privateRepo: "repositório privado", preview: "Visitar o site ↗", repo: "Ver o código ↗", privateNote: "Repositório privado · somente prints",
+      privateRepo: "repositório privado", preview: "Visitar o site ↗", privateNote: "Repositório privado · somente prints",
       gallery: "galeria", screensOf: "Telas do projeto", prevShot: "Tela anterior", nextShot: "Próxima tela", seeShot: "Ver tela",
       prevPage: "Página anterior", nextPage: "Próxima página", page: "Página", of: "de",
       eduOpen: "ver o que estudei", eduClose: "recolher",
@@ -41,7 +41,7 @@
     en: {
       nav: ["About", "Projects", "Services", "Experience", "Education", "Technologies", "Certificates", "Questions", "Contact"],
       marquee: ["Software development", "AI agents", "Websites", "Software engineering", "Automation", "Web systems", "Artificial intelligence", "C# and .NET", "React", "Python"],
-      privateRepo: "private repository", preview: "Visit the site ↗", repo: "See the code ↗", privateNote: "Private repository · screenshots only",
+      privateRepo: "private repository", preview: "Visit the site ↗", privateNote: "Private repository · screenshots only",
       gallery: "gallery", screensOf: "Screens of project", prevShot: "Previous screen", nextShot: "Next screen", seeShot: "See screen",
       prevPage: "Previous page", nextPage: "Next page", page: "Page", of: "of",
       eduOpen: "see what I studied", eduClose: "collapse",
